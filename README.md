@@ -33,6 +33,7 @@ This repository is intended to showcase examples of Lynx.
   - [`overlay`]: An example shows how to use overlay
   - [`animax`]: An example shows how to use `<animax-view>` in Lynx
   - [`svg`]: An example shows how to use svg
+  - [`map`]: Explore waterfront stops with `<map>` and `<map-marker>`
   - [`video`]: An example shows how to use `<video>` in Lynx
   - [`webview`]: An example shows how to use `<x-webview>` in Lynx
   - [`markdown`]: An example showing how to use Markdown
@@ -146,6 +147,7 @@ This repository is intended to showcase examples of Lynx.
 [`composing-elements`]: ./examples/composing-elements
 [`vanilla`]: ./examples/vanilla
 [`view`]: ./examples/view
+[`map`]: ./examples/map
 [`video`]: ./examples/video
 [`viewpager`]: ./examples/viewpager
 [`basic-usage`]: ./examples/web-platform
