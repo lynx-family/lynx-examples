@@ -1,34 +1,24 @@
-import { describe, expect, it, rs } from "@rstest/core";
+import { describe, expect, it } from "@rstest/core";
 
-// Regression for lynx-family/lynx-examples#390: dispatching on
-// `lynx.getCoreContext()` from the main thread is a self-loop and never
-// reaches the background thread, so `bindBackgroundEvent` taps silently
-// did nothing on devices.
-describe("main thread → background event channel", () => {
-  it("bindBackgroundEvent forwards a tap to the background handler", async () => {
+describe("Element PAPI background events", () => {
+  it("routes a todo button tap through the bound runtime handler", async () => {
     lynxTestingEnv.switchToBackgroundThread();
-    const { setBackgroundEventHandler } = await import(
-      "../src/common/background/event.js"
-    );
-    const received = rs.fn(() => true);
-    setBackgroundEventHandler(received);
+    const { setUpBackgroundThread } = await import("../src/todolist/background.js");
+    setUpBackgroundThread();
+    lynxCoreInject.tt.updateCardData({ todos: [] }, { type: 1 });
 
     lynxTestingEnv.switchToMainThread();
-    const { bindBackgroundEvent } = await import(
-      "../src/common/main-thread/event.js"
-    );
-    const page = __CreatePage("0", 0);
-    const button = __CreateView(0);
-    __AppendElement(page, button);
-    bindBackgroundEvent(button, "tap", "bump", { from: "test" });
+    const { setUpMainThread } = await import("../src/todolist/main-thread.js");
+    setUpMainThread();
+    (globalThis as unknown as {
+      renderPage(data: unknown): void;
+    }).renderPage({ todos: [] });
+    const document = lynxEnv.window.document;
+    const addButton = document.querySelectorAll(".actions .button")[1]!;
 
-    // Simulate the user tap on the main thread (listeners are stored by the
-    // __AddEventListener polyfill in test/setup.ts).
-    for (const handler of (button as any).__vanillaListeners["tap"]) {
-      handler();
-    }
-
-    expect(received).toHaveBeenCalledTimes(1);
-    expect(received).toHaveBeenCalledWith("bump", { from: "test" });
+    lynxTestingEnv.switchToBackgroundThread();
+    addButton.dispatchEvent(new lynxEnv.window.Event("bindEvent:tap"));
+    expect(document.querySelectorAll(".todo")).toHaveLength(1);
+    expect(document.querySelector(".todo-title")?.textContent).toBe("New task 1");
   });
 });

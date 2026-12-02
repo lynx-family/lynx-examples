@@ -138,10 +138,6 @@ text {
   z-index: 10;
 }
 
-.performance-panel-collapsed {
-  display: none;
-}
-
 .performance-fab {
   position: fixed;
   right: 20px;

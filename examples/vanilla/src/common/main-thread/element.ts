@@ -6,8 +6,6 @@ import type {
   ViewElementRef,
 } from "@lynx-js/type-element-api";
 
-import { clearNodesEvents } from "./event.js";
-
 type PageElement = {
   page: PageElementRef;
   pageId: number;
@@ -46,27 +44,10 @@ export function createView(
   return view;
 }
 
-function getRemovedChildren(
-  previousChildren: ElementRef[],
-  nextChildren: ElementRef[],
-): ElementRef[] {
-  const matchedNextIndexes = new Set<number>();
-  return previousChildren.filter((child) => {
-    const nextIndex = nextChildren.findIndex((nextChild, index) =>
-      !matchedNextIndexes.has(index) && __ElementIsEqual(child, nextChild)
-    );
-    if (nextIndex < 0) return true;
-    matchedNextIndexes.add(nextIndex);
-    return false;
-  });
-}
-
 export function replaceChildren(
   parent: ElementRef,
   nextChildren: ElementRef[],
 ): void {
   const previousChildren = __GetChildren(parent);
-  const removedChildren = getRemovedChildren(previousChildren, nextChildren);
-  clearNodesEvents(removedChildren);
   __ReplaceElements(parent, nextChildren, previousChildren);
 }

@@ -1,73 +1,34 @@
 # Vanilla Element PAPI
 
-This example builds Lynx bundles directly with Element PAPI and TypeScript, without ReactLynx, JSX, or a virtual DOM.
+This example builds Lynx bundles with Element PAPI and TypeScript, without ReactLynx or JSX. Rsbuild and `pluginLynx` compile five entries for both threads. Each `index.ts` uses the `__MAIN_THREAD__` and `__BACKGROUND__` compile-time macros to start only the appropriate page logic.
 
-## Examples
-
-- `counter`: a main-thread-only counter. It has no background thread entry; tap events are handled directly on the main thread.
-- `event-card`: a standalone main-thread event card with reminder and join-schedule interactions.
-- `product-card`: a standalone main-thread product card with save and add-to-cart interactions.
-- `todolist`: a double-thread todo list. The main thread renders Element PAPI nodes and forwards tap events to the background thread, while the background thread updates data, measures its rendering pipeline, and sends patches back to the main thread.
-- `weather-card`: a standalone main-thread weather card with refreshable local conditions.
-
-## Performance Evaluation
-
-The `todolist` entry registers a `PerformanceObserver` on the background
-thread as early as possible. Tap the floating `Perf` button to expand a panel
-with the initial `loadBundle` Lynx FCP and each user-triggered update pipeline.
-Every measured update has a unique timing flag and forwards the generated pipeline options to
-`__FlushElementTree`; full entries remain in the background-thread logs.
+- `counter`: a main-thread counter.
+- `event-card`: an event card with reminders and schedule interactions.
+- `product-card`: a product card with save and cart interactions.
+- `todolist`: a dual-thread todo list. The main thread renders the Element PAPI tree; the background thread owns todo state and raw tap event handlers.
+- `weather-card`: a main-thread weather card with refreshable local conditions.
 
 ## Getting Started
 
-First, install the dependencies from the repository root:
+Use Node.js 22 or 24 and install dependencies from the repository root:
 
 ```bash
 pnpm install
-```
-
-Then, run the development server:
-
-```bash
 pnpm --filter @lynx-example/vanilla run dev
 ```
 
-Scan the QR code in the terminal with LynxExplorer to preview the entries.
+Scan the QR code in the terminal with LynxExplorer. Reload the page after the development server rebuilds it.
 
-## Build
+To build all entries:
 
 ```bash
 pnpm --filter @lynx-example/vanilla run build
 ```
 
-The build outputs `dist/counter.bundle`, `dist/event-card.bundle`, `dist/product-card.bundle`, `dist/todolist.bundle`, and `dist/weather-card.bundle`.
+This produces `dist/counter.bundle`, `dist/event-card.bundle`, `dist/product-card.bundle`, `dist/todolist.bundle`, and `dist/weather-card.bundle`.
 
-`@lynx-js/vanilla-rsbuild-plugin` targets Lynx Engine `3.5` and enables the event listener refactor.
+`@lynx-js/lynx-runtime/mts` manages main-thread lifecycle, messages, and page flushing. `@lynx-js/lynx-runtime/bts` binds background state, host updates, raw event handling, and performance pipelines to the current page. `src/common/main-thread/element.ts` holds only shared Element PAPI creation helpers. The todo-specific state and performance panel live in `src/todolist`.
 
-## Project Structure
+`pluginLynx` uses the encoder's default engine target (`3.2`), while `pluginLynxConfig` enables `enableEventHandleRefactor`. Event listeners require Lynx SDK 3.5 or later. The runtime supports background destruction on SDK 2.14+ and main-thread destruction on SDK 3.4+. Each thread emits a self-contained script, and the runtime package is included in SWC compilation so its JavaScript is downleveled for Lynx.
 
-- `src/common/main-thread`: shared main-thread lifecycle, Element PAPI, and event helpers.
-- `src/common/background`: shared background-thread event and data helpers.
-- `src/counter`: main-thread-only counter entry and styles.
-- `src/event-card`: standalone main-thread event card entry and styles.
-- `src/product-card`: standalone main-thread product card entry and styles.
-- `src/todolist`: double-thread todo list entry, background event logic, types, and styles.
-- `src/weather-card`: standalone main-thread weather card entry and styles.
-- `rsbuild.config.ts`: configures Rsbuild and `@lynx-js/vanilla-rsbuild-plugin` for main-thread bundles, optional background bundles, CSS, and Lynx template encoding.
-
-## Shared Helpers
-
-Main-thread helpers:
-
-- `setupMainThread`: listens to engine lifecycle events with `lynx.getEngine().addEventListener`, including `__RenderPage`, `__UpdatePage`, and `__DestroyLifetime`. Destroy is also forwarded to the background thread for cleanup.
-- `createPage`, `createText`, `createView`, `replaceChildren`: small wrappers around Element PAPI node creation and replacement.
-- `bindMainThreadEvent`: binds events that are handled on the main thread.
-- `bindBackgroundEvent`: binds events that are forwarded to and handled on the background thread.
-
-Background-thread helpers:
-
-- `setupBackground`: listens for `UpdateDataFromMainThread` from the main thread and clears background listeners on `__DestroyLifetime`.
-- `getData` and `setData`: read and update background data. `setData` automatically dispatches changed data back to the main thread.
-- `setBackgroundEventHandler`: receives event handler names forwarded from the main thread and runs background-side logic.
-
-The first data update from the main thread is treated as first-screen data and does not dispatch `UpdateDataFromBackground`; later updates use the normal `setData` flow and can dispatch patches back to the main thread.
+The todo card registers a background `PerformanceObserver`. Tap `Perf` to see the initial `loadBundle` FCP and each user-triggered update pipeline. Full entries are logged on the background thread; pipeline options travel with todo patches to `flushElementTree` on the main thread.

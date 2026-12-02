@@ -24,6 +24,9 @@
     "preview": "rsbuild preview",
     "test": "rstest run"
   },
+  "dependencies": {
+    "@lynx-js/lynx-runtime": "catalog:"
+  },
   "devDependencies": {
     "@lynx-js/config-rsbuild-plugin": "catalog:",
     "@lynx-js/qrcode-rsbuild-plugin": "catalog:",
@@ -31,13 +34,12 @@
     "@lynx-js/testing-environment": "catalog:",
     "@lynx-js/type-element-api": "catalog:",
     "@lynx-js/types": "catalog:",
-    "@lynx-js/vanilla-rsbuild-plugin": "catalog:",
     "@rsbuild/core": "catalog:",
     "@rstest/core": "^0.11.3",
     "jsdom": "^28.0.0",
     "typescript": "~5.9.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22 || ^24"
   }
 }

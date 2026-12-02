@@ -31,5 +31,13 @@ globalThis.onInjectMainThreadGlobals = (target: any) => {
 
   target.__GetChildren = (node: ListenerHost): unknown[] => Array.from(node.childNodes ?? []);
 
-  target.__ElementIsEqual = (left: unknown, right: unknown): boolean => left === right;
+  // These examples replace the complete child list through Element PAPI.
+  target.__ReplaceElements = (
+    node: { replaceChildren(...children: unknown[]): void },
+    children: unknown[],
+  ): void => node.replaceChildren(...children);
+  target.__RemoveElement = (
+    node: { removeChild(child: unknown): void },
+    child: unknown,
+  ): void => node.removeChild(child);
 };
