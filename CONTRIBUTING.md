@@ -16,6 +16,7 @@ Thank you for your interest in contributing to Lynx Examples! Contributions are 
   - [Merge Requirements](#merge-requirements)
   - [Commits](#commits)
   - [Code Style](#code-style)
+  - [Media Assets](#media-assets)
 - [Project Structure](#project-structure)
 - [Publishing a New Package](#publishing-a-new-package)
 - [Need Help?](#need-help)
@@ -113,7 +114,12 @@ pnpm --filter css run dev
 2. Make your changes, following our code style guidelines
 3. Add or update tests if necessary
 4. Ensure your code passes all tests and builds successfully
-5. Submit a pull request with a clear description of the changes
+5. Open a draft pull request by default with a clear description of the changes
+
+PR courtesy: leave readiness, review conversation resolution, and merging to
+human maintainers. All pull requests require human review and manual merging.
+AI coding agents and automated reviewers must follow the policy in the
+[pull request template](.github/pull_request_template.md).
 
 ### Merge Requirements
 
@@ -169,6 +175,61 @@ TEST: pnpm meta-updater --test
 
 - We use [dprint](https://dprint.dev/) for code formatting
 - Our formatting is automatically applied using git hooks when you commit
+
+### Media Assets
+
+**Use CDN URLs by default** for images, audio, video, fonts, PDFs, and 3D assets.
+Examples feed into downstream `lynx-family/lynx-website` builds, so committed
+media increases both package size and website build size. Use stable, immutable
+CDN URLs and optimize media before uploading. Local media should be limited to
+small icons or fixtures needed to demonstrate the API. Host decorative photos
+and preview screenshots on the CDN; `preview-image.*` files have no automatic
+exemption. Larger fixtures for media APIs require a reviewed exception.
+
+Media Budget CI uses stricter limits than the website repository so examples
+stay focused on code:
+
+| Budget                         | Limit  | Result when exceeded |
+| ------------------------------ | ------ | -------------------- |
+| Individual new media blob      | 10 KiB | Warning              |
+| Individual new media blob      | 32 KiB | Failure              |
+| Total unique new media in a PR | 64 KiB | Failure              |
+
+Limits use binary units (1 KiB = 1024 bytes); exactly the limit passes.
+The checker covers media extensions case-insensitively across the repository,
+including 3D textures and authoring/source assets. See
+[the checker](.github/scripts/check-media-budget.mjs) for the extension list.
+
+CI compares the committed PR merge tree with its first parent, the current
+target branch. Unchanged regular media files are exempt, including
+permission-only changes. New paths that rename or copy regular-file blobs
+already in the target tree are also exempt. Replacements at existing paths
+count their full final size, even if that content exists elsewhere in the
+target tree. Symlink-to-regular replacements count as media payloads.
+Identical budgeted blobs count once, and deletions do not offset new media.
+Intermediate commits and uncommitted files do not affect the result.
+
+After committing your changes, run the same check locally from the repository
+root with a fetched target branch:
+
+```sh
+node .github/scripts/check-media-budget.mjs origin/main HEAD
+```
+
+If local media above the budget is necessary, request maintainer review and add
+an exception to
+[media-budget-allowlist.json](.github/scripts/media-budget-allowlist.json).
+Each entry must contain exactly `path` (repository-relative), `blobOid` (the
+exact Git blob ID), `reason` (why CDN hosting is unsuitable), and `issue` (an
+HTTPS issue or decision URL recording the review). Obtain the committed blob
+ID with `git rev-parse HEAD:path/to/asset.png`. Exceptions apply only to that
+exact path and content, remain visible in CI, and require a new review when
+content changes. Remove exceptions when their files are deleted.
+
+For local media, also decide explicitly whether it should be inlined. Use
+`?inline` for small assets that must stay self-contained when bundles are
+relocated; otherwise verify that emitted assets are packaged and reachable
+from the final `output.assetPrefix`.
 
 ## Project Structure
 

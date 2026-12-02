@@ -155,6 +155,11 @@ tools/bootstrap-package/output/
 # IDEA
 .idea
 
+# Local agent context and artifacts
+.context/
+.reference/
+.trae/
+.screenshots/
 
 # vendored prerelease of @lynx-js/testing-environment (temporary, until
 # lynx-family/lynx-stack#3351 is released)
