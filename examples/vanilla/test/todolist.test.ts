@@ -1,56 +1,74 @@
-import { describe, expect, it } from "@rstest/core";
+import { afterEach, describe, expect, it, rs } from "@rstest/core";
 
-const defaultTodos = [
-  { id: "1", title: "Create the vanilla project", completed: true },
-  { id: "2", title: "Render todos with Element PAPI", completed: false },
-  { id: "3", title: "Handle tap events in background.ts", completed: false },
-];
+import type { TodoDataPatch } from "../src/todolist/types.js";
 
-type Todo = (typeof defaultTodos)[number];
+afterEach(() => {
+  rs.restoreAllMocks();
+  rs.useRealTimers();
+});
 
-// Regression for the duplicate-id bug: `addTodo` used
-// `String(data.todos?.length ?? 0 + 1)`, which parses as
-// `length ?? (0 + 1)` and produced an id colliding with an existing todo,
-// so toggling one row flipped both.
-describe("todolist background", () => {
-  it("addTodo generates a unique id and toggling only flips the tapped todo", async () => {
+describe("todolist runtime", () => {
+  it("routes raw events and updates only the tapped todo", async () => {
     lynxTestingEnv.switchToBackgroundThread();
-    await import("../src/todolist/background.js");
-    const { getData } = await import("../src/common/background/data.js");
-    const { dispatchEventToBackgroundEventName, updateDataFromMainThreadEventName } = await import(
-      "../src/common/constant.js"
-    );
-
-    const dispatchFromMainThread = (type: string, data: unknown): void => {
-      lynxTestingEnv.switchToMainThread();
-      lynx.getJSContext().dispatchEvent({ type, data });
-      lynxTestingEnv.switchToBackgroundThread();
+    const { setUpBackgroundThread } = await import("../src/todolist/background.js");
+    setUpBackgroundThread();
+    const app = lynxCoreInject.tt as {
+      publishEvent(handlerName: string, data?: unknown): void;
+      updateCardData(data: unknown, options?: unknown): void;
     };
+    app.updateCardData({
+      todos: [
+        { id: "1", title: "Create the vanilla project", completed: true },
+        { id: "2", title: "Render todos with Element PAPI", completed: false },
+      ],
+    }, { type: 1 });
 
-    // First-screen data sync from the main thread.
-    dispatchFromMainThread(updateDataFromMainThreadEventName, {
-      todos: defaultTodos,
+    const updates: TodoDataPatch[] = [];
+    lynxTestingEnv.switchToMainThread();
+    const { onMessage } = await import("@lynx-js/lynx-runtime/mts");
+    onMessage<TodoDataPatch>("TodoDataUpdated", (patch) => {
+      updates.push(patch);
     });
+    lynxTestingEnv.switchToBackgroundThread();
+    app.publishEvent("addTodo");
+    app.publishEvent("toggle:3");
 
-    dispatchFromMainThread(dispatchEventToBackgroundEventName, {
-      handlerName: "addTodo",
+    expect(updates).toHaveLength(2);
+    expect(updates[0]!.data.todos![2]).toMatchObject({
+      id: "3",
+      completed: false,
     });
+    expect(updates[1]!.data.todos).toEqual([
+      { id: "1", title: "Create the vanilla project", completed: true },
+      { id: "2", title: "Render todos with Element PAPI", completed: false },
+      { id: "3", title: "New task 3", completed: true },
+    ]);
+  });
 
-    const { todos } = getData<{ todos: Todo[] }>();
-    expect(todos).toHaveLength(4);
-    expect(new Set(todos.map((todo) => todo.id)).size).toBe(4);
+  it("stops refresh work when the page is destroyed", async () => {
+    lynxTestingEnv.switchToMainThread();
+    const { onMessage } = await import("@lynx-js/lynx-runtime/mts");
+    const updates: TodoDataPatch[] = [];
+    onMessage<TodoDataPatch>("TodoDataUpdated", (patch) => updates.push(patch));
 
-    const added = todos[3]!;
-    expect(added.completed).toBe(false);
+    lynxTestingEnv.switchToBackgroundThread();
+    const { bindPage } = await import("@lynx-js/lynx-runtime/bts");
+    const { setUpBackgroundThread } = await import("../src/todolist/background.js");
+    setUpBackgroundThread();
+    rs.useFakeTimers();
 
-    dispatchFromMainThread(dispatchEventToBackgroundEventName, {
-      handlerName: `toggle:${added.id}`,
-    });
-
-    const after = getData<{ todos: Todo[] }>().todos;
-    expect(after[3]!.completed).toBe(true);
-    // Only the tapped todo flipped: "1" was completed from the start.
-    expect(after.filter((todo) => todo.completed).map((todo) => todo.id))
-      .toEqual(["1", added.id]);
+    const app = lynxCoreInject.tt as {
+      callDestroyLifetimeFun(): void;
+      publishEvent(handlerName: string, data?: unknown): void;
+    };
+    app.publishEvent("reloadTodos");
+    const page = bindPage();
+    expect(updates).toHaveLength(1);
+    expect(updates[0]!.data.loading).toBe(true);
+    app.callDestroyLifetimeFun();
+    expect(page.isDestroyed()).toBe(true);
+    expect(() => rs.runAllTimers()).not.toThrow();
+    app.publishEvent("addTodo");
+    expect(updates).toHaveLength(1);
   });
 });

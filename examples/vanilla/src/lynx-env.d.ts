@@ -2,26 +2,13 @@
 /// <reference types="@lynx-js/type-element-api" />
 
 import type { ElementRef } from "@lynx-js/type-element-api";
-import { LynxSetTimeout } from "@lynx-js/types";
-
-import type { PipelineOptions } from "./common/background/performance.js";
-
-declare module "@lynx-js/types/background" {
-  interface Performance {
-    _bindPipelineIdWithTimingFlag?(
-      pipelineID: string,
-      timingFlag: string,
-    ): void;
-    _generatePipelineOptions?(): PipelineOptions;
-    _onPipelineStart?(
-      pipelineID: string,
-      options?: PipelineOptions,
-    ): void;
-  }
-}
+import type { LynxClearTimeout, LynxSetTimeout } from "@lynx-js/types";
 
 declare global {
+  const __MAIN_THREAD__: boolean;
+  const __BACKGROUND__: boolean;
   const setTimeout: LynxSetTimeout;
+  const clearTimeout: LynxClearTimeout;
   // TODO: remove in future version
   function __AddEventListener(
     node: ElementRef,
