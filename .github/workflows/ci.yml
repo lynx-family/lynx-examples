@@ -12,6 +12,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  media-budget:
+    name: Media Budget
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: "24"
+      - name: Test Media Budget Checker
+        run: node --test .github/scripts/check-media-budget.test.mjs
+      # pull_request checks out the synthetic merge. Its first parent is the
+      # current target branch, so target-only media does not consume PR budget.
+      - name: Check Media Budget
+        run: node .github/scripts/check-media-budget.mjs HEAD^1 HEAD
   test:
     name: Test
     runs-on: lynx-ubuntu-24.04-xlarge
@@ -91,6 +110,7 @@ jobs:
     name: Done
     needs:
       - test
+      - media-budget
     if: ${{ always() }}
     runs-on: ubuntu-latest
     permissions: {}

@@ -2,11 +2,20 @@
 
 # https://help.github.com/en/articles/about-code-owners
 
-* @colinaaa @HuJean @MoonfaceX
+* @colinaaa
 
 # Ignore lock files
 
 pnpm-lock.yaml
+
+# GitHub configuration
+
+.github/ @colinaaa @Dugyu
+
+# Release planning and shared dependency versions
+
+/.changeset/ @colinaaa @upupming @Dugyu
+/pnpm-workspace.yaml @colinaaa @upupming @Dugyu
 
 # CSS examples
 
@@ -16,3 +25,7 @@ pnpm-lock.yaml
 
 /examples @colinaaa @HuJean @Huxpro @MoonfaceX
 
+# Build and TypeScript configuration
+
+rsbuild.config.* @colinaaa @upupming
+tsconfig.json @colinaaa @upupming

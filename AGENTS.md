@@ -16,9 +16,18 @@ repository:
 | Prepare or merge a pull request               | [Pull Requests] and [Merge Requirements] |
 | Write a commit                                | [Commits]                                |
 | Format changes                                | [Code Style]                             |
+| Add or replace media assets                   | [Media Assets]                           |
 | Locate packages and repository tooling        | [Project Structure]                      |
 | Add a new publishable workspace package       | [Publishing a New Package]               |
 | Find project support channels                 | [Need Help?]                             |
+
+## PR courtesy
+
+Create new pull requests as drafts by default. Follow the policy in the
+[pull request template](./.github/pull_request_template.md). Only human
+maintainers control readiness, conversation resolution, and merging.
+Review agents may approve only after completing a review with no blocking
+issues.
 
 ## Commit requirements
 
@@ -47,6 +56,8 @@ repository:
 
 ## Example maintenance
 
+- Use CDN URLs by default for media; follow [Media Assets] for the per-file
+  and PR budgets and reviewed exceptions before committing local assets.
 - When adding, removing, or renaming an example, update both the categorized
   example list and its reference link in the root `README.md` in the same
   change.
@@ -88,6 +99,7 @@ repository:
 [Conventional Commits]: https://www.conventionalcommits.org/
 [Creating a New Example]: ./CONTRIBUTING.md#creating-a-new-example
 [Merge Requirements]: ./CONTRIBUTING.md#merge-requirements
+[Media Assets]: ./CONTRIBUTING.md#media-assets
 [Need Help?]: ./CONTRIBUTING.md#need-help
 [Prerequisites]: ./CONTRIBUTING.md#prerequisites
 [Project Structure]: ./CONTRIBUTING.md#project-structure
