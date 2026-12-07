@@ -1,0 +1,53 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "en-US"
+early_access: false
+reviews:
+  profile: "chill"
+  auto_approvals:
+    enabled: false
+  high_level_summary: true
+  high_level_summary_instructions: |
+    Write a concise pull request summary in clear, direct English.
+    - Lead with the problem or intended improvement, the main change, and
+      its effect. Use imperative, present-tense wording, such as
+      "Update the map example to show selectable stops".
+    - Group related changes by intent. Prefer one or two sentences for
+      simple changes; use short paragraphs or grouped bullets when helpful.
+    - Summarize relevant verification in one sentence when evidence is
+      available. Preserve material failures or coverage gaps and never
+      infer or invent test results.
+    - Use normal Markdown without forced line wrapping and prefer the
+      repository's terminology.
+    - Preserve existing PR description content outside your summary.
+      Use `## CodeRabbit Summary` only if that content includes more than
+      HTML comments and empty template sections.
+  poem: false
+  review_status: true
+  collapse_walkthrough: false
+  sequence_diagrams: false
+  auto_review:
+    enabled: true
+    drafts: true
+  path_instructions:
+    - path: "**"
+      instructions: |
+        Follow AGENTS.md and CONTRIBUTING.md. Leave PR readiness, merging,
+        and conversation resolution to human maintainers.
+
+        1. When an example is added, removed, or renamed, check both the
+           categorized list and its reference link in the root README.md.
+        2. Follow CONTRIBUTING.md#media-assets. Use stable CDN URLs by default
+           for all media, including decorative and preview images. Recommend
+           inlining a local asset only when the example has a concrete need
+           to bundle it. Recommend moving any non-inlined repository image
+           to the CDN, even when it is within budget. Use Media Budget CI for
+           size enforcement and respect its reviewed exceptions.
+        3. Follow CONTRIBUTING.md#building-projects for shared dependencies:
+           use `catalog:` in workspace manifests for cataloged dependencies
+           and update shared versions in `pnpm-workspace.yaml`. Check for a
+           changeset when a publishable package changes under a path tracked
+           by `.changeset/config.json`.
+        4. Flag scratch notes, one-off investigation scripts, and debug output.
+           Respect generated files maintained by a documented workflow.
+chat:
+  auto_reply: true
