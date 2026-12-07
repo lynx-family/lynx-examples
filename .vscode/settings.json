@@ -1,4 +1,7 @@
 {
+  "files.associations": {
+    "*.lynxml": "html",
+  },
   "[javascript]": {
     "editor.defaultFormatter": "dprint.dprint",
   },

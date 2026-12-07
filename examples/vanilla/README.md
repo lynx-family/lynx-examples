@@ -1,6 +1,38 @@
 # Vanilla Element PAPI
 
-This example builds Lynx bundles with Element PAPI and TypeScript, without ReactLynx or JSX. Rsbuild and `pluginLynx` compile five entries for both threads. Each `index.ts` uses the `__MAIN_THREAD__` and `__BACKGROUND__` compile-time macros to start only the appropriate page logic.
+This example uses Element PAPI without ReactLynx or JSX. It includes a standalone
+[Lynx XML counter](./lynxml/counter.lynxml) that Lynx Explorer can load directly,
+and five TypeScript examples built with Rsbuild.
+
+## Run the Lynx XML Counter Without Building
+
+[`lynxml/counter.lynxml`](./lynxml/counter.lynxml) contains its CSS and plain
+JavaScript in one file. It has no imports, external assets, or npm runtime
+dependencies. Tap **Tap to Count** to increment the counter and **Reset** to
+return to zero.
+
+The document targets `engine-version="4.2"` and requires Lynx Explorer with
+Lynx XML loading support.
+
+Start a static server from the repository root:
+
+```bash
+cd examples/vanilla/lynxml
+npx --yes http-server . -c-1
+```
+
+Open the served `counter.lynxml` resource in Lynx Explorer. Edit the file and
+reload the page to see changes. No build step is needed.
+
+The main-thread script creates the Element PAPI tree on `__RenderPage`, updates
+the raw text node and calls `__FlushElementTree()` after each tap, and removes
+listeners on the native `__DestroyLifetime` event.
+
+## TypeScript Bundle Examples
+
+Rsbuild and `pluginLynx` compile five entries for both threads. Each `index.ts`
+uses the `__MAIN_THREAD__` and `__BACKGROUND__` compile-time macros to start only
+the appropriate page logic.
 
 - `counter`: a main-thread counter.
 - `event-card`: an event card with reminders and schedule interactions.
@@ -8,7 +40,7 @@ This example builds Lynx bundles with Element PAPI and TypeScript, without React
 - `todolist`: a dual-thread todo list. The main thread renders the Element PAPI tree; the background thread owns todo state and raw tap event handlers.
 - `weather-card`: a main-thread weather card with refreshable local conditions.
 
-## Getting Started
+### Getting Started
 
 Use Node.js 22 or 24 and install dependencies from the repository root:
 
