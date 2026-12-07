@@ -82,7 +82,9 @@ function createButton(id, className, label, handler) {
   const button = __CreateView(pageId);
   __SetID(button, id);
   __SetClasses(button, className);
-  __SetAttribute(button, "aria-label", label);
+  __SetAttribute(button, "accessibility-element", true);
+  __SetAttribute(button, "accessibility-trait", "button");
+  __SetAttribute(button, "accessibility-label", label);
   __AppendElement(button, createText("button-label", label).text);
   __AddEventListener(button, "tap", handler, tapOptions);
   buttonListeners.push({ button, handler });
