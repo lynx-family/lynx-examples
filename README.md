@@ -179,7 +179,8 @@ Then enter the repository root:
 cd lynx-examples
 ```
 
-2. With Node.js `>=22` installed, enable Corepack and install the workspace
+2. Use the Node.js version in [`.nvmrc`](./.nvmrc) (with nvm, run `nvm install`
+   from the repository root). Then enable Corepack and install the workspace
    dependencies:
 
 ```bash

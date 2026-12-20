@@ -42,7 +42,7 @@ issues.
 
 ## Toolchain and setup
 
-- Use Node `>=22` and pnpm `11.13.0` (enforced by `package.json` engines and `packageManager`).
+- Use the Node version pinned in `.nvmrc` and the pnpm version in the root `package.json` `packageManager` field.
 - Enable pnpm via Corepack before install: `corepack enable && pnpm install`.
 - Formatting and manifest checks are part of CI; keep local tooling aligned with root configs (`.dprint.jsonc`, `.meta-updater/main.mjs`).
 
