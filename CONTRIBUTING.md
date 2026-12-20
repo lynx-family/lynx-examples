@@ -27,7 +27,7 @@ Thank you for your interest in contributing to Lynx Examples! Contributions are 
 
 Before you begin, ensure you have the following installed:
 
-- **Node.js**: Use the major version in [`.nvmrc`](./.nvmrc), which Renovate,
+- **Node.js**: Use the version pinned in [`.nvmrc`](./.nvmrc), which Renovate,
   CI, and release workflows also use. With nvm, run `nvm install` from the
   repository root to install and select that version.
 - **pnpm**: We use pnpm as our package manager. Enable it with `corepack enable`
