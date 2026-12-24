@@ -2,8 +2,8 @@
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
-import { root, useEffect } from "@lynx-js/react";
-import type { CommonEvent, SelectorQuery, TouchEvent } from "@lynx-js/types";
+import { root, useEffect, useRef } from "@lynx-js/react";
+import type { CommonEvent, MouseEvent, SelectorQuery, TouchEvent } from "@lynx-js/types";
 
 import "./index.scss";
 
@@ -37,6 +37,23 @@ const CrossTextSelection = () => {
       console.log("component will unmount");
     };
   }, []);
+
+  // Keep mouse drags independent of touch handles and long presses.
+  const mouseAnchor = useRef<{ x: number; y: number } | null>(null);
+  const handleMouseDown = (event: MouseEvent) => {
+    if (event.buttons & 1) {
+      mouseAnchor.current = { x: event.pageX, y: event.pageY };
+    }
+  };
+  const handleMouseMove = (event: MouseEvent) => {
+    const anchor = mouseAnchor.current;
+    if (anchor && (event.buttons & 1)) {
+      setSelection(anchor.x, anchor.y, event.pageX, event.pageY);
+    }
+  };
+  const endMouseDrag = () => {
+    mouseAnchor.current = null;
+  };
 
   // Handle long press event to start text selection
   const handleLongPress = (e: CommonEvent) => {
@@ -262,29 +279,33 @@ const CrossTextSelection = () => {
           id="container"
           style={{ width: "90vw" }}
           className="Container"
+          bindmousedown={handleMouseDown}
+          bindmousemove={handleMouseMove}
+          bindmouseup={endMouseDrag}
+          bindmouseleave={endMouseDrag}
           bindlongpress={handleLongPress}
           bindtouchstart={handleTouchStart}
           bindtouchmove={handleTouchMove}
           bindtouchend={handleTouchEnd}
           bindtap={handleTap}
         >
-          <text id="0" text-selection={true} custom-text-selection={true} flatten={false} className="Title">
+          <text id="0" custom-text-selection={true} text-selection={true} flatten={false} className="Title">
             This is title
           </text>
           <view className="SplitLine" />
-          <text id="1" className="NormalText" text-selection={true} custom-text-selection={true} flatten={false}>
+          <text id="1" className="NormalText" custom-text-selection={true} text-selection={true} flatten={false}>
             1.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ornare maximus vehicula. Duis nisi velit,
             dictum id mauris vitae, lobortis pretium quam. Quisque sed nisi pulvinar, consequat justo id, feugiat leo.
             Cras eu elementum dui.
           </text>
           <view className="SplitLine" />
-          <text id="2" className="NormalText" text-selection={true} custom-text-selection={true} flatten={false}>
+          <text id="2" className="NormalText" custom-text-selection={true} text-selection={true} flatten={false}>
             2.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ornare maximus vehicula. Duis nisi velit,
             dictum id mauris vitae, lobortis pretium quam. Quisque sed nisi pulvinar, consequat justo id, feugiat leo.
             Cras eu elementum dui.
           </text>
           <view className="SplitLine" />
-          <text id="3" className="NormalText" text-selection={true} custom-text-selection={true} flatten={false}>
+          <text id="3" className="NormalText" custom-text-selection={true} text-selection={true} flatten={false}>
             3.Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc ornare maximus vehicula. Duis nisi velit,
             dictum id mauris vitae, lobortis pretium quam. Quisque sed nisi pulvinar, consequat justo id, feugiat leo.
             Cras eu elementum dui.

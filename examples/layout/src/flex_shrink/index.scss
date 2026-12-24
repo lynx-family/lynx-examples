@@ -43,5 +43,8 @@
 .text {
   color: white;
   font-size: 50rpx;
+  @media (min-width: 360px) {
+    font-size: 24px;
+  }
   font-weight: bold;
 }

@@ -7,9 +7,7 @@ import image_2 from "@assets/item_2.jpg";
 
 export const VerticalScrollItem = (props: { index: number }) => {
   return (
-    <view
-      style={{ width: "calc(100% - 10px)", height: "160px," }}
-    >
+    <view style={{ width: "calc(100% - 10px)" }}>
       <text style={{ fontSize: "16px", paddingLeft: "6px", paddingTop: "6px" }}>
         {`item-${props.index}`}
       </text>

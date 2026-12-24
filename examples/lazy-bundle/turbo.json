@@ -1,6 +1,8 @@
 {
   "$schema": "https://turbo.build/schema.json",
-  "extends": ["//"],
+  "extends": [
+    "//"
+  ],
   "tasks": {
     "build": {
       "inputs": [
@@ -14,7 +16,13 @@
       ],
       "outputs": [
         "dist",
-        "dist-fetchbundle"
+        "dist-fetchbundle",
+        "dist-explorer"
+      ]
+    },
+    "test": {
+      "inputs": [
+        "$TURBO_DEFAULT$"
       ]
     }
   }
