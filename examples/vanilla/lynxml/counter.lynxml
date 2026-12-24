@@ -1,37 +1,63 @@
 <!doctype lynx>
 <lynx engine-version="4.2">
-  <page
-    class="page"
-    style="width: 100%; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px; background-color: #101114;"
-  >
-    <text class="title" style="color: #ffffff; font-size: 32px; font-weight: 700; text-align: center;">LynXML Counter</text>
-    <text id="summary" class="description" style="margin-top: 12px; color: #a5a7ae; font-size: 16px; text-align: center;">LynXML · LynxRuntime</text>
-    <text id="counter" class="counter" style="margin-top: 24px; color: #ff351a; font-size: 72px; font-weight: 700;">0</text>
-    <view
-      id="increment"
-      class="button"
-      style="margin-top: 24px; padding: 16px 28px; border-radius: 8px; background-color: #ff351a;"
-      accessibility-element
-      accessibility-trait="button"
-      accessibility-label="Tap to Count"
-    >
-      <text class="button-label" style="color: #ffffff; font-size: 20px; font-weight: 600;">Tap to Count</text>
-    </view>
-    <view
-      id="reset"
-      class="button reset"
-      style="margin-top: 12px; padding: 16px 28px; border-radius: 8px; background-color: #2a2c33;"
-      accessibility-element
-      accessibility-trait="button"
-      accessibility-label="Reset"
-    >
-      <text class="button-label" style="color: #ffffff; font-size: 20px; font-weight: 600;">Reset</text>
-    </view>
+  <page class="page">
+    <text class="title">LynXML Counter</text>
+    <text id="summary" class="description">LynXML · LynxRuntime</text>
+    <text id="counter" class="counter">0</text>
+    <text id="increment" class="button" accessibility-traits="button">Tap to Count</text>
+    <text id="reset" class="button reset" accessibility-traits="button">Reset</text>
   </page>
 
   <style>
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #101114;
+    }
+
+    .title {
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .description {
+      margin-top: 12px;
+      color: #a5a7ae;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .counter {
+      margin-top: 24px;
+      color: #ff351a;
+      font-size: 72px;
+      font-weight: 700;
+    }
+
+    .button {
+      margin-top: 24px;
+      padding: 16px 28px;
+      border-radius: 8px;
+      background-color: #ff351a;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
     .button:active {
       opacity: 0.8;
+    }
+
+    .reset {
+      margin-top: 12px;
+      background-color: #2a2c33;
     }
   </style>
 

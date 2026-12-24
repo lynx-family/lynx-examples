@@ -6,8 +6,8 @@ versions of the Lynx XML counter and five TypeScript bundles.
 ## Lynx XML Counter
 
 Edit [`lynxml/counter.lynxml`](./lynxml/counter.lynxml) to change the layout,
-styles, or interactions. The counter uses `<page>`, `<view>`, and `<text>` with inline
-styles so its layout also works on clients with limited stylesheet support.
+styles, or interactions. The two buttons use their visible text as their
+accessible names and share the `.button` rule in the `<style>` block.
 The main thread updates the count immediately and sends it to the background
 thread. The background thread tracks the highest count for this page and sends
 back each new **Session best**. Resetting the count keeps the record until
