@@ -6,6 +6,7 @@
       "dependsOn": [],
       "inputs": [
         "src",
+        "lynxml",
         "lynx.config.ts",
         "lynx.config.mjs",
         "rsbuild.config.ts",

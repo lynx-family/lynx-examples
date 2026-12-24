@@ -191,6 +191,9 @@ catalogs:
     '@lynx-js/lynx-ui':
       specifier: 3.142.0
       version: 3.142.0
+    '@lynx-js/lynx-xml':
+      specifier: npm:@lynx-js/lynx-xml-canary@0.5.0-canary-20261224-921a8261
+      version: 0.5.0-canary-20261224-921a8261
     '@lynx-js/qrcode-rsbuild-plugin':
       specifier: 0.7.2
       version: 0.7.2
@@ -2104,6 +2107,9 @@ importers:
       '@lynx-js/config-rsbuild-plugin':
         specifier: 'catalog:'
         version: 0.2.3(@lynx-js/rspeedy@0.17.2(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@lynx-js/lynx-core@0.1.4)(@rspack/core@2.2.3(@swc/helpers@0.5.23))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.25.9)(supports-color@8.1.1)(tslib@2.8.1)(typescript@5.9.3)(webpack@5.101.3(cssnano@7.1.2(postcss@8.5.19))(csso@5.0.5)(esbuild@0.25.9)(postcss@8.5.19)))(@rsbuild/core@2.1.6(core-js@3.47.0))
+      '@lynx-js/lynx-xml':
+        specifier: 'catalog:'
+        version: '@lynx-js/lynx-xml-canary@0.5.0-canary-20261224-921a8261'
       '@lynx-js/qrcode-rsbuild-plugin':
         specifier: 'catalog:'
         version: 0.7.2(@lynx-js/rspeedy@0.17.2(@emnapi/core@1.11.3)(@emnapi/runtime@1.11.3)(@lynx-js/lynx-core@0.1.4)(@rspack/core@2.2.3(@swc/helpers@0.5.23))(core-js@3.47.0)(csso@5.0.5)(esbuild@0.25.9)(supports-color@8.1.1)(tslib@2.8.1)(typescript@5.9.3)(webpack@5.101.3(cssnano@7.1.2(postcss@8.5.19))(csso@5.0.5)(esbuild@0.25.9)(postcss@8.5.19)))(@rsbuild/core@2.1.6(core-js@3.47.0))
@@ -3682,6 +3688,11 @@ packages:
       '@lynx-js/react': '>=0.100.0'
       '@lynx-js/types': '*'
       '@types/react': '>=18'
+
+  '@lynx-js/lynx-xml-canary@0.5.0-canary-20261224-921a8261':
+    resolution: {integrity: sha512-83GvrIlsEaQnx2kpmbrowvcYnSEePyHZqix1P5azGVyyS4apkyhht0SOjWFAm8yLuXAyeBxRy5kuvGVTlj0S/w==}
+    engines: {node: '>=20.19.0'}
+    hasBin: true
 
   '@lynx-js/lynx-xml@0.1.0':
     resolution: {integrity: sha512-KhqDDESMetR3JjssOBf1oVXG5IcyyGRtwjXuxyRSmkps7VQSenGISIl5vl+Rb9k+p9wSK58zeAzh0g9pWYioPA==}
@@ -6297,12 +6308,24 @@ packages:
   dom-serializer@2.0.0:
     resolution: {integrity: sha512-wIkAryiqt/nV5EQKqQpo3SToSOV9J0DnbJqwK7Wv/Trc92zIAYZ4FlMu+JPFW1DfGFt81ZTCGgDEabffXeLyJg==}
 
+  dom-serializer@3.2.0:
+    resolution: {integrity: sha512-qSwy2wBIDAEcElArdIvo2TIarfWJuyKrtmNFPQ43l3ADeEdvXxTcmjFKb+Xw+1ryolATMQLCsecVnypTnFeHKg==}
+    engines: {node: '>=20.19.0'}
+
   domelementtype@2.3.0:
     resolution: {integrity: sha512-OLETBj6w0OsagBwdXnPdN0cnMfF9opN69co+7ZrbfPGrdpPVNBUj02spi6B1N7wChLQiPn4CSH/zJvXw56gmHw==}
+
+  domelementtype@3.0.0:
+    resolution: {integrity: sha512-umCQid3jKbDmVjx8jGaW7uUykm4DEUeyV21hPxNMo2nV955DhUThwqyOIDtreepP31hl84X7G5U9ZfsWvIB3Pg==}
+    engines: {node: '>=20.19.0'}
 
   domhandler@5.0.3:
     resolution: {integrity: sha512-cgwlv/1iFQiFnU96XXgROh8xTeetsnJiDsTc7TYCLFd9+/WNkIqPTxiM/8pSd8VIrhXGTf1Ny1q1hquVqDJB5w==}
     engines: {node: '>= 4'}
+
+  domhandler@6.0.1:
+    resolution: {integrity: sha512-gYzvtM72ZtxQO0T048kd6HWSbbGCNOUwcnfQ01cqIJ4X2IYKFFHZ5mKvrQETcFXxsRObZulDaKmy//R7TPtsBg==}
+    engines: {node: '>=20.19.0'}
 
   dompurify@3.4.13:
     resolution: {integrity: sha512-2vmYIoqjze2d+kakP8S/nS5shfsl587kzwEjcGlTdiksUVgFHnFCsLYDVj/JNqJVOQZGSYBTmuycv0PodwmnMQ==}
@@ -6312,6 +6335,10 @@ packages:
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
+
+  domutils@4.1.2:
+    resolution: {integrity: sha512-oSgrKh9KaGyxAsJSThQksmgAExC1H+pns6jiR63KYshmOIO96L5mt77RwcjsVT9SyRH/AyjLOVqORK49HQ+XAg==}
+    engines: {node: '>=20.19.0'}
 
   dprint@0.57.1:
     resolution: {integrity: sha512-djAJgsVkqMOdSDkvw2Q519Bn9G9+TjrO8fa4kl4sW9ZsjAzWzEc87+ADjxn7njgWdF377EHKtrWS9U/IPJUl2w==}
@@ -6370,6 +6397,10 @@ packages:
 
   entities@8.1.0:
     resolution: {integrity: sha512-kxL7msIffSuh9aaFAMD7rxAIuTRMAHMeBtgHW2yUdWw732ZNh4MehkF2gdjvtdmikkaIP9bFDDJOPlsvm7avrA==}
+    engines: {node: '>=20.19.0'}
+
+  entities@9.0.0:
+    resolution: {integrity: sha512-oJFNDJg3kTPwAD1cNn2+WmUq4wFoo09npc3Ydf1D7ED4smRiWrsKnaLxykrTWgyGEcusc87P5dxlAleol9kpkg==}
     engines: {node: '>=20.19.0'}
 
   env-paths@2.2.1:
@@ -6759,6 +6790,10 @@ packages:
 
   htmlparser2@10.0.0:
     resolution: {integrity: sha512-TwAZM+zE5Tq3lrEHvOlvwgj1XLWQCtaaibSN11Q+gGBAS7Y1uZSWwXXRe4iF6OXnaq1riyQAPFOBtYc77Mxq0g==}
+
+  htmlparser2@12.0.0:
+    resolution: {integrity: sha512-Tz7u1i95/g2x2jz81+x0FBVhBhY5aRTvD3tXXdFaljuNdzDLJ8UGNRrTcj2cgQvAg3iW/h77Fz15nLW0L0CrZw==}
+    engines: {node: '>=20.19.0'}
 
   http-cache-semantics@4.2.0:
     resolution: {integrity: sha512-dTxcvPXqPvXBQpq5dUr6mEMJX4oIEFv6bwom3FDwKRDsuIjjJGANqhBuoAn9c1RQJIdAKav33ED65E2ys+87QQ==}
@@ -10634,6 +10669,11 @@ snapshots:
       - react
       - react-dom
 
+  '@lynx-js/lynx-xml-canary@0.5.0-canary-20261224-921a8261':
+    dependencies:
+      entities: 8.1.0
+      htmlparser2: 12.0.0
+
   '@lynx-js/lynx-xml@0.1.0': {}
 
   '@lynx-js/motion@0.0.6(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@18.3.28))(@lynx-js/types@4.2.1)(react-dom@19.2.4(react@19.2.4))(react@19.2.4)':
@@ -14312,11 +14352,23 @@ snapshots:
       domhandler: 5.0.3
       entities: 4.5.0
 
+  dom-serializer@3.2.0:
+    dependencies:
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      entities: 9.0.0
+
   domelementtype@2.3.0: {}
+
+  domelementtype@3.0.0: {}
 
   domhandler@5.0.3:
     dependencies:
       domelementtype: 2.3.0
+
+  domhandler@6.0.1:
+    dependencies:
+      domelementtype: 3.0.0
 
   dompurify@3.4.13:
     optionalDependencies:
@@ -14331,6 +14383,12 @@ snapshots:
       dom-serializer: 2.0.0
       domelementtype: 2.3.0
       domhandler: 5.0.3
+
+  domutils@4.1.2:
+    dependencies:
+      dom-serializer: 3.2.0
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
 
   dprint@0.57.1:
     optionalDependencies:
@@ -14405,6 +14463,8 @@ snapshots:
   entities@8.0.0: {}
 
   entities@8.1.0: {}
+
+  entities@9.0.0: {}
 
   env-paths@2.2.1: {}
 
@@ -14890,6 +14950,13 @@ snapshots:
       domhandler: 5.0.3
       domutils: 3.2.2
       entities: 6.0.1
+
+  htmlparser2@12.0.0:
+    dependencies:
+      domelementtype: 3.0.0
+      domhandler: 6.0.1
+      domutils: 4.1.2
+      entities: 8.1.0
 
   http-cache-semantics@4.2.0: {}
 

@@ -2,6 +2,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 import { pluginLynxConfig } from "@lynx-js/config-rsbuild-plugin";
+import { compileLynxXMLPage } from "@lynx-js/lynx-xml/transform";
 import { pluginQRCode } from "@lynx-js/qrcode-rsbuild-plugin";
 import { pluginLynx } from "@lynx-js/rsbuild-plugin";
 import { defineConfig } from "@rsbuild/core";
@@ -24,6 +25,21 @@ export default defineConfig({
     },
   },
   output: {
+    copy: [
+      {
+        from: "lynxml/counter.lynxml",
+        to: "counter.lynxml",
+      },
+      {
+        from: "lynxml/counter.lynxml",
+        to: "counter.compat.lynxml",
+        transform(input: Buffer) {
+          const result = compileLynxXMLPage(input.toString("utf8"));
+          if (!result.success) throw new Error(result.message);
+          return result.xml;
+        },
+      },
+    ],
     distPath: {
       root: path.join(projectRoot, "dist"),
     },

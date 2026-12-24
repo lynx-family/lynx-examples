@@ -60,7 +60,7 @@ This repository is intended to showcase examples of Lynx.
   - [`networking`]: An example shows Lynx networking abilities
   - [`react-lifecycle`]: An example shows ReactLynx lifecycle
   - [`vanilla`]: An example of building Lynx apps directly with Element PAPI
-  - [`vanilla-lynxml`]: A standalone Element PAPI counter loaded directly by Lynx Explorer without building
+  - [`vanilla-lynxml`]: A declarative LynXML counter built for Lynx Explorer with LynxRuntime
   - [`webassembly`]: An example shows how to run WebAssembly in Lynx
 - Web Platform
   - [`basic-usage`]: An example shows how to use Lynx Web Platform
@@ -147,7 +147,7 @@ This repository is intended to showcase examples of Lynx.
 [`tutorial-bankcards`]: ./examples/BankCards
 [`composing-elements`]: ./examples/composing-elements
 [`vanilla`]: ./examples/vanilla
-[`vanilla-lynxml`]: ./examples/vanilla/README.md#run-the-lynx-xml-counter-without-building
+[`vanilla-lynxml`]: ./examples/vanilla/README.md#lynx-xml-counter
 [`view`]: ./examples/view
 [`map`]: ./examples/map
 [`video`]: ./examples/video

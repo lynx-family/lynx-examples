@@ -2,4 +2,4 @@
 "@lynx-example/vanilla": patch
 ---
 
-Add a standalone LynXML counter that can be served and loaded directly by a LynXML capable Explorer without building.
+Ship the declarative counter as `dist/counter.lynxml` and a version for clients without `<page>` support as `dist/counter.compat.lynxml`. Both load LynxRuntime through external script tags.
