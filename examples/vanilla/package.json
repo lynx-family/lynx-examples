@@ -30,6 +30,7 @@
   },
   "devDependencies": {
     "@lynx-js/config-rsbuild-plugin": "catalog:",
+    "@lynx-js/lynx-xml": "catalog:",
     "@lynx-js/qrcode-rsbuild-plugin": "catalog:",
     "@lynx-js/rsbuild-plugin": "catalog:",
     "@lynx-js/testing-environment": "catalog:",

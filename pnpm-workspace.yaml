@@ -26,6 +26,7 @@ catalog:
   "@lynx-js/lynx-bundle-rslib-config": "0.8.1"
   "@lynx-js/rsbuild-plugin": "0.2.0"
   "@lynx-js/lynx-runtime": "0.0.1"
+  "@lynx-js/lynx-xml": "npm:@lynx-js/lynx-xml-canary@0.5.0-canary-20261224-921a8261"
   "@lynx-js/react-umd": "0.129.4"
   "@lynx-js/qrcode-rsbuild-plugin": "0.7.2"
   "@lynx-js/react-use": "0.2.2"

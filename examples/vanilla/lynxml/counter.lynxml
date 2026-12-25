@@ -1,156 +1,118 @@
 <!doctype lynx>
 <lynx engine-version="4.2">
-<style>
-.page {
-  width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 24px;
-  background-color: #101114;
-}
+  <page class="page">
+    <text class="title">LynXML Counter</text>
+    <text id="summary" class="description">LynXML · LynxRuntime</text>
+    <text id="counter" class="counter">0</text>
+    <text id="increment" class="button" accessibility-traits="button">Tap to Count</text>
+    <text id="reset" class="button reset" accessibility-traits="button">Reset</text>
+  </page>
 
-.title {
-  color: #ffffff;
-  font-size: 32px;
-  font-weight: 700;
-  text-align: center;
-}
+  <style>
+    .page {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background-color: #101114;
+    }
 
-.description {
-  margin-top: 12px;
-  color: #a5a7ae;
-  font-size: 16px;
-  text-align: center;
-}
+    .title {
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 700;
+      text-align: center;
+    }
 
-.counter {
-  margin-top: 24px;
-  color: #ff351a;
-  font-size: 72px;
-  font-weight: 700;
-}
+    .description {
+      margin-top: 12px;
+      color: #a5a7ae;
+      font-size: 16px;
+      text-align: center;
+    }
 
-.button {
-  margin-top: 24px;
-  padding: 16px 28px;
-  border-radius: 8px;
-  background-color: #ff351a;
-}
+    .counter {
+      margin-top: 24px;
+      color: #ff351a;
+      font-size: 72px;
+      font-weight: 700;
+    }
 
-.button:active {
-  opacity: 0.8;
-}
+    .button {
+      margin-top: 24px;
+      padding: 16px 28px;
+      border-radius: 8px;
+      background-color: #ff351a;
+      color: #ffffff;
+      font-size: 20px;
+      font-weight: 600;
+    }
 
-.button-label {
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 600;
-}
+    .button:active {
+      opacity: 0.8;
+    }
 
-.reset {
-  margin-top: 12px;
-  background-color: #2a2c33;
-}
-</style>
-<script thread="main">
-const engine = lynx.getEngine();
-const native = lynx.getNative();
-const page = __CreatePage("0", 0);
-const pageId = __GetElementUniqueID(page);
-const tapOptions = {};
-const buttonListeners = [];
+    .reset {
+      margin-top: 12px;
+      background-color: #2a2c33;
+    }
+  </style>
 
-let count = 0;
-let counterText;
-let rendered = false;
-let destroyed = false;
+  <script thread="main" src="https://unpkg.com/@lynx-js/lynx-runtime@0.0.1/dist/iife/mts.js"></script>
+  <script thread="background" src="https://unpkg.com/@lynx-js/lynx-runtime@0.0.1/dist/iife/bts.js"></script>
 
-__SetClasses(page, "page");
+  <script thread="main">
+    LynxRuntime.onRenderPage(() => {
+      const page = __GetPageElement();
+      const counter = __GetChildren(__QuerySelector(page, "#counter", {}))[0];
+      const summary = __GetChildren(__QuerySelector(page, "#summary", {}))[0];
+      const increment = __QuerySelector(page, "#increment", {});
+      const reset = __QuerySelector(page, "#reset", {});
+      let count = 0;
 
-function createText(className, value) {
-  const text = __CreateText(pageId);
-  __SetClasses(text, className);
-  const raw = __CreateRawText(value);
-  __AppendElement(text, raw);
-  return { text, raw };
-}
+      function reportCount() {
+        LynxRuntime.sendMessage("counter:changed", { count });
+      }
 
-function createButton(id, className, label, handler) {
-  const button = __CreateView(pageId);
-  __SetID(button, id);
-  __SetClasses(button, className);
-  __SetAttribute(button, "accessibility-element", true);
-  __SetAttribute(button, "accessibility-trait", "button");
-  __SetAttribute(button, "accessibility-label", label);
-  __AppendElement(button, createText("button-label", label).text);
-  __AddEventListener(button, "tap", handler, tapOptions);
-  buttonListeners.push({ button, handler });
-  return button;
-}
+      LynxRuntime.onMessage("counter:ready", reportCount);
+      LynxRuntime.onMessage("counter:best", ({ best }) => {
+        __SetAttribute(summary, "text", "Session best: " + best);
+        LynxRuntime.flushElementTree();
+      });
 
-function updateCounter(value) {
-  if (destroyed || !counterText) return;
-  count = value;
-  __SetAttribute(counterText, "text", String(count));
-  __FlushElementTree();
-}
+      function setCount(value) {
+        count = value;
+        __SetAttribute(counter, "text", String(count));
+        LynxRuntime.flushElementTree();
+        reportCount();
+      }
 
-function increment() {
-  updateCounter(count + 1);
-}
+      const onIncrement = () => setCount(count + 1);
+      const onReset = () => setCount(0);
+      const options = {};
+      __AddEventListener(increment, "tap", onIncrement, options);
+      __AddEventListener(reset, "tap", onReset, options);
+      LynxRuntime.onDestroy(() => {
+        __RemoveEventListener(increment, "tap", onIncrement, options);
+        __RemoveEventListener(reset, "tap", onReset, options);
+      });
+    });
+  </script>
 
-function reset() {
-  updateCounter(0);
-}
+  <script thread="background">
+    const page = LynxRuntime.bindPage();
+    let best = 0;
 
-function renderPage() {
-  if (rendered || destroyed) return;
-  rendered = true;
+    page.onMessage("counter:changed", ({ count }) => {
+      if (count <= best) return;
+      best = count;
+      page.sendMessage("counter:best", { best });
+    });
 
-  __AppendElement(page, createText("title", "Vanilla Counter").text);
-  __AppendElement(
-    page,
-    createText("description", ".lynxml · No build step").text,
-  );
-
-  const counter = createText("counter", String(count));
-  __SetID(counter.text, "counter");
-  counterText = counter.raw;
-  __AppendElement(page, counter.text);
-  __AppendElement(
-    page,
-    createButton("increment", "button", "Tap to Count", increment),
-  );
-  __AppendElement(
-    page,
-    createButton("reset", "button reset", "Reset", reset),
-  );
-  // The engine flushes the initial tree when rendering finishes.
-}
-
-function cleanup() {
-  destroyed = true;
-  for (const { button, handler } of buttonListeners) {
-    __RemoveEventListener(button, "tap", handler, tapOptions);
-  }
-  buttonListeners.length = 0;
-  counterText = undefined;
-  engine.removeEventListener("__RenderPage", renderPage);
-  native.removeEventListener("__DestroyLifetime", cleanup);
-}
-
-// Keep the synchronous host entrypoints available without a bundled runtime.
-Object.assign(globalThis, {
-  processData(data) {
-    return data;
-  },
-  renderPage,
-});
-
-engine.addEventListener("__RenderPage", renderPage);
-native.addEventListener("__DestroyLifetime", cleanup);
-</script>
+    // Request the current count if the user tapped before this thread started.
+    page.sendMessage("counter:ready");
+  </script>
 </lynx>

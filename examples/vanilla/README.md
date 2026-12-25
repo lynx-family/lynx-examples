@@ -1,32 +1,38 @@
 # Vanilla Element PAPI
 
-This example uses Element PAPI without ReactLynx or JSX. It includes a standalone
-[Lynx XML counter](./lynxml/counter.lynxml) that Lynx Explorer can load directly,
-and five TypeScript examples built with Rsbuild.
+This example uses Element PAPI without ReactLynx or JSX. Rsbuild produces two
+versions of the Lynx XML counter and five TypeScript bundles.
 
-## Run the Lynx XML Counter Without Building
+## Lynx XML Counter
 
-[`lynxml/counter.lynxml`](./lynxml/counter.lynxml) contains its CSS and plain
-JavaScript in one file. It has no imports, external assets, or npm runtime
-dependencies. Tap **Tap to Count** to increment the counter and **Reset** to
-return to zero.
+Edit [`lynxml/counter.lynxml`](./lynxml/counter.lynxml) to change the layout,
+styles, or interactions. The two buttons use their visible text as their
+accessible names and share the `.button` rule in the `<style>` block.
+The main thread updates the count immediately and sends it to the background
+thread. The background thread tracks the highest count for this page and sends
+back each new **Session best**. Resetting the count keeps the record until
+the page closes.
 
-The document targets `engine-version="4.2"` and requires Lynx Explorer with
-Lynx XML loading support.
-
-Start a static server from the repository root:
+After installing dependencies, build and serve the example from the repository root.
 
 ```bash
-cd examples/vanilla/lynxml
+pnpm --filter @lynx-example/vanilla run build
+cd examples/vanilla/dist
 npx --yes http-server . -c-1
 ```
 
-Open the served `counter.lynxml` resource in Lynx Explorer. Edit the file and
-reload the page to see changes. No build step is needed.
+Open the served `counter.compat.lynxml` URL in Lynx Explorer. Both versions
+target engine version 4.2 and require a host that supports multiple scripts
+and external `<script src>` resources. The XML loads the main and background
+scripts for `@lynx-js/lynx-runtime@0.0.1` from unpkg, so the client needs
+network access. Tap **Tap to Count** to increment the counter and **Reset**
+to return to zero.
 
-The main-thread script creates the Element PAPI tree on `__RenderPage`, updates
-the raw text node and calls `__FlushElementTree()` after each tap, and removes
-listeners on the native `__DestroyLifetime` event.
+The build produces two files from the same source.
+
+- `dist/counter.lynxml` is an unchanged copy for hosts that support `<page>`.
+- `dist/counter.compat.lynxml` uses `@lynx-js/lynx-xml` to convert `<page>`
+  into Element PAPI calls while preserving the runtime URLs.
 
 ## TypeScript Bundle Examples
 
