@@ -188,6 +188,16 @@ small icons or fixtures needed to demonstrate the API. Host decorative photos
 and preview screenshots on the CDN; `preview-image.*` files have no automatic
 exemption. Larger fixtures for media APIs require a reviewed exception.
 
+Use publicly accessible asset URLs, such as those on `lf-lynx.tiktok-cdns.com`.
+The Asset URL Check rejects domains in the
+[block list](.github/scripts/blocked-domains.txt) and their subdomains. It
+scans tracked source, documentation, and configuration files, including bare
+domain names and URLs in launch or redirect parameters. To run the check locally:
+
+```sh
+node .github/scripts/check-asset-urls.mjs
+```
+
 Media Budget CI uses stricter limits than the website repository so examples
 stay focused on code:
 
