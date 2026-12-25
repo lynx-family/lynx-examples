@@ -10,7 +10,7 @@ import path from "node:path";
 import process from "node:process";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { blockedDomains, checkAssetUrls } from "./check-asset-urls.mjs";
+import { blockedDomains, checkAssetUrls, gitEnvForCwd } from "./check-asset-urls.mjs";
 
 const script = fileURLToPath(new URL("./check-asset-urls.mjs", import.meta.url));
 const internalHost = ["tosv-sg", "tiktok-row", "org"].join(".");
@@ -20,32 +20,30 @@ const oldAsset = `https://${internalHost}/obj/lynx-artifacts-oss-sg/animax/showc
 function fixture(t) {
   const cwd = mkdtempSync(path.join(tmpdir(), "asset-urls-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
+  const env = gitEnvForCwd();
   const git = (...args) =>
-    execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
+    execFileSync("git", args, { cwd, env, encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
   git("init", "-q");
   const write = (file, content) => writeFileSync(path.join(cwd, file), content);
   return { cwd, write, git };
 }
 
-test("reports the previous AnimaX CDN in unchanged tracked content and accepts the public URL", (t) => {
+test("scans the requested repository even when Git variables point to another one", (t) => {
   const { cwd, write, git } = fixture(t);
+  const { cwd: callerCwd } = fixture(t);
   const file = "animation with spaces.ts";
   write(file, `// AnimaX\nconst src = "${oldAsset}?token=value";\n`);
   git("add", "--", file);
-  git(
-    "-c",
-    "user.name=Test",
-    "-c",
-    "user.email=test@example.com",
-    "-c",
-    "commit.gpgsign=false",
-    "-c",
-    `core.hooksPath=${path.join(cwd, ".git", "no-hooks")}`,
-    "commit",
-    "-qm",
-    "fixture",
-  );
-  const result = spawnSync(process.execPath, [script], { cwd, encoding: "utf8" });
+  const result = spawnSync(process.execPath, [script], {
+    cwd,
+    encoding: "utf8",
+    env: {
+      ...gitEnvForCwd(),
+      GIT_DIR: path.join(callerCwd, ".git"),
+      GIT_WORK_TREE: callerCwd,
+      GIT_INDEX_FILE: path.join(callerCwd, ".git", "index"),
+    },
+  });
   assert.equal(result.status, 1, result.stderr);
   assert.ok(result.stderr.includes(`"${file}":2: ${internalHost}`));
   assert.doesNotMatch(result.stderr, /logo\.json|token=value/);

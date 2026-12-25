@@ -68,8 +68,20 @@ function* blockedReferences(content) {
   }
 }
 
+export function gitEnvForCwd() {
+  // Git hooks can export variables that take precedence over cwd.
+  const env = { ...process.env };
+  const variables = execFileSync("git", ["rev-parse", "--local-env-vars"], { encoding: "utf8" });
+  for (const variable of variables.trim().split(/\r?\n/)) delete env[variable];
+  return env;
+}
+
 export function checkAssetUrls(cwd) {
-  const files = execFileSync("git", ["ls-files", "-z", "--deduplicate"], { cwd, encoding: "utf8" })
+  const files = execFileSync("git", ["ls-files", "-z", "--deduplicate"], {
+    cwd,
+    encoding: "utf8",
+    env: gitEnvForCwd(),
+  })
     .split("\0").filter(Boolean);
   const violations = [];
   for (const file of files) {
