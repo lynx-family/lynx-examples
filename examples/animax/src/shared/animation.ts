@@ -4,7 +4,7 @@
 
 export const ANIMAX_VIEW_ID = "animax-view";
 
-export const ANIMAX_SHOWCASE_BASE = "https://tosv-sg.tiktok-row.org/obj/lynx-artifacts-oss-sg/animax/showcase_url";
+export const ANIMAX_SHOWCASE_BASE = "https://lf-lynx.tiktok-cdns.com/obj/lynx-artifacts-oss-sg/animax/showcase_url";
 
 export const BASIC_LOTTIE_SRC = `${ANIMAX_SHOWCASE_BASE}/logo.json`;
 
