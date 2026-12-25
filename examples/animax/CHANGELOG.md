@@ -1,5 +1,11 @@
 # @lynx-example/animax
 
+## 0.2.2
+
+### Patch Changes
+
+- a91a27a: Serve the AnimaX showcase animation assets from the Lynx CDN.
+
 ## 0.2.1
 
 ### Patch Changes

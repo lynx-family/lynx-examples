@@ -1,5 +1,11 @@
 # @lynx-example/vanilla
 
+## 0.2.3
+
+### Patch Changes
+
+- 0f38148: Add a standalone LynXML counter that can be served and loaded directly by a LynXML capable Explorer without building.
+
 ## 0.2.2
 
 ### Patch Changes
