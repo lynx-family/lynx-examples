@@ -22,6 +22,9 @@
 .text {
   color: white;
   font-size: 35rpx;
+  @media (min-width: 386px) {
+    font-size: 18px;
+  }
   font-weight: bold;
   text-align: center;
 }

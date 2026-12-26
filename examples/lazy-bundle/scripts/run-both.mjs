@@ -4,7 +4,7 @@ import { createInterface } from "node:readline";
 const subcommand = process.argv[2];
 if (!["dev", "preview", "build"].includes(subcommand)) {
   process.stderr.write(
-    `Usage: node scripts/run-both.mjs <dev|preview|build> [--local] [--fetchbundle]\n`,
+    `Usage: node scripts/run-both.mjs <dev|preview|build> [--local] [--fetchbundle] [--explorer]\n`,
   );
   process.exitCode = 1;
   throw new Error(`unknown subcommand: ${subcommand ?? "(none)"}`);
@@ -15,8 +15,10 @@ if (!["dev", "preview", "build"].includes(subcommand)) {
 // end to end before the package is published.
 // `--fetchbundle` builds the FetchBundle loader variant into its own output
 // root. See demo-config.js for both.
+const explorer = process.argv.includes("--explorer");
 const env = {
   ...process.env,
+  LYNX_EXPLORER_BUILD: explorer ? "1" : "0",
   ...(process.argv.includes("--local") ? { LYNX_PRODUCER_LOCAL: "1" } : {}),
   ...(process.argv.includes("--fetchbundle")
     ? { LAZY_BUNDLE_FETCHBUNDLE: "1" }
@@ -46,7 +48,7 @@ if (subcommand === "build") {
     });
 
   const codes = await Promise.all([
-    run("rsbuild.config.producer.js", "producer"),
+    ...(explorer ? [] : [run("rsbuild.config.producer.js", "producer")]),
     run("rsbuild.config.ts", "app"),
   ]);
   process.exitCode = codes.find((code) => code !== 0) ?? 0;

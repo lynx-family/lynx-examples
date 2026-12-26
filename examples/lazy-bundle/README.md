@@ -47,6 +47,15 @@ Both roots are published, so the FetchBundle artifacts are reachable at the matc
 https://unpkg.com/@lynx-example/lazy-bundle@<version>/dist-fetchbundle/producer/MyLazyBundle.lynx.bundle
 ```
 
+## Bundling with Lynx Explorer
+
+`pnpm run build` also creates a copy of the split entry for Explorer. Copy
+`dist-explorer/main.lynx.bundle` and the adjacent `async/` directory together
+into `showcase/lazy-bundle/`. This entry resolves its chunk through
+`file://lynx?local://showcase/lazy-bundle/`, so it works without access to
+the website or a running producer. Run `pnpm run build:explorer` to rebuild
+just this entry.
+
 ## Getting Started
 
 First, install the dependencies:

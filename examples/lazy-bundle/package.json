@@ -10,6 +10,7 @@
   "files": [
     "dist/",
     "dist-fetchbundle/",
+    "dist-explorer/",
     "src/",
     "scripts/",
     "rsbuild.config.ts",
@@ -19,8 +20,9 @@
   ],
   "type": "module",
   "scripts": {
-    "build": "pnpm run build:querycomponent && pnpm run build:fetchbundle",
+    "build": "pnpm run build:querycomponent && pnpm run build:fetchbundle && pnpm run build:explorer",
     "build:app": "rsbuild build",
+    "build:explorer": "node scripts/run-both.mjs build --explorer",
     "build:fetchbundle": "node scripts/run-both.mjs build --fetchbundle",
     "build:local": "node scripts/run-both.mjs build --local",
     "build:producer": "rsbuild build --config rsbuild.config.producer.js",
@@ -28,7 +30,8 @@
     "dev": "node scripts/run-both.mjs dev",
     "dev:fetchbundle": "node scripts/run-both.mjs dev --fetchbundle",
     "preview": "node scripts/run-both.mjs preview",
-    "preview:fetchbundle": "node scripts/run-both.mjs preview --fetchbundle"
+    "preview:fetchbundle": "node scripts/run-both.mjs preview --fetchbundle",
+    "test": "node --test test/build.test.mjs"
   },
   "dependencies": {
     "@lynx-js/react": "catalog:"
