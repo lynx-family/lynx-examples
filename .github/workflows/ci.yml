@@ -31,6 +31,22 @@ jobs:
       # current target branch, so target-only media does not consume PR budget.
       - name: Check Media Budget
         run: node .github/scripts/check-media-budget.mjs HEAD^1 HEAD
+  asset-urls:
+    name: Asset URL Check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version-file: .nvmrc
+      - name: Test Asset URL Checker
+        run: node --test .github/scripts/check-asset-urls.test.mjs
+      - name: Check Asset URLs
+        run: node .github/scripts/check-asset-urls.mjs
   test:
     name: Test
     runs-on: lynx-ubuntu-24.04-xlarge
@@ -111,6 +127,7 @@ jobs:
     needs:
       - test
       - media-budget
+      - asset-urls
     if: ${{ always() }}
     runs-on: ubuntu-latest
     permissions: {}
