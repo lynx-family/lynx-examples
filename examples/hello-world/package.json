@@ -1,6 +1,7 @@
 {
   "name": "@lynx-example/hello-world",
   "version": "0.7.1",
+  "description": "A minimal hello world example in Lynx",
   "author": "Lynx Authors",
   "repository": {
     "type": "git",
