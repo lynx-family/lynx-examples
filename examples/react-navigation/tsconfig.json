@@ -5,6 +5,7 @@
 
     "jsx": "preserve",
     "jsxImportSource": "@lynx-js/react",
+    "types": ["node", "@rsbuild/core/types"],
 
     "module": "preserve",
     "moduleResolution": "bundler",

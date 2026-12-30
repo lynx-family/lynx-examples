@@ -13,8 +13,6 @@
 
     "esModuleInterop": true,
     "skipLibCheck": true,
-
-    "paths": {},
   },
   "exclude": ["dist/"],
 }

@@ -48,11 +48,11 @@ issues.
 
 ## Workspace layout (pnpm + turbo)
 
-- Monorepo packages are defined in `pnpm-workspace.yaml`: `api/*`, `examples/*`, plus nested workspaces under `examples/web-platform/packages/*` and `examples/with-solidjs/packages/*`.
+- Monorepo packages are defined in `pnpm-workspace.yaml`: `api/*`, `examples/*`, plus nested workspaces under `examples/web-platform/packages/*`.
 - Most examples are standalone packages with `src/`, `rsbuild.config.ts|mjs`, and scripts `build/dev/preview`.
 - Two notable multi-package examples:
   - `examples/web-platform`: container package delegates to `react-container` (dev) and `lynx-project` (build).
-  - `examples/with-solidjs`: app package depends on local workspace package `@lynx-js/solid`.
+  - `examples/with-solidjs`: app package embeds `@lynx-js/solid` via `file:./packages/solid`.
 
 ## Example maintenance
 

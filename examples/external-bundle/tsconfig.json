@@ -16,5 +16,5 @@
     "skipLibCheck": true,
   },
   "include": ["src"],
-  "exclude": ["dist/"],
+  "exclude": ["dist/", "dist-external-bundle/"],
 }

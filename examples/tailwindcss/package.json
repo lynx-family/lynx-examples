@@ -14,7 +14,8 @@
     "rsbuild.config.ts",
     "tailwind.config.ts",
     "postcss.config.js",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tsconfig.json"
   ],
   "type": "module",
   "scripts": {

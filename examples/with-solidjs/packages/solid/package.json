@@ -11,12 +11,13 @@
   "type": "module",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./jsx-runtime": "./jsx-runtime/index.d.ts"
+  },
   "scripts": {},
   "dependencies": {
-    "solid-js": "*"
-  },
-  "devDependencies": {
-    "@lynx-js/types": "catalog:"
+    "solid-js": "^1.9.10"
   },
   "peerDependencies": {
     "@lynx-js/types": "*"

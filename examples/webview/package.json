@@ -13,7 +13,9 @@
     "dist/",
     "src/",
     "rsbuild.config.mjs",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "intrinsic-element.d.ts",
+    "tsconfig.json"
   ],
   "type": "module",
   "scripts": {

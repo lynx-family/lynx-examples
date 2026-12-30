@@ -2,7 +2,6 @@ packages:
   - api/*
   - examples/*
   - examples/web-platform/packages/*
-  - examples/with-solidjs/packages/*
 
 strictPeerDependencies: true
 engineStrict: true
@@ -40,6 +39,7 @@ catalog:
   "@lynx-js/config-rsbuild-plugin": "0.2.3"
   "@rsbuild/core": "2.1.6"
   "@rsbuild/plugin-sass": "2.0.1"
+  "@rsbuild/plugin-type-check": "1.5.0"
 
 minimumReleaseAgeExclude:
   - "@lynx-js/*"

@@ -1,7 +1,7 @@
 import type { MainThread } from "@lynx-js/types";
 import type { Component, JSX as _JSX } from "solid-js";
 import { createRenderer } from "solid-js/universal";
-import type { JSX } from "../jsx-runtime";
+import type { JSX } from "../jsx-runtime/index.js";
 
 declare module "@lynx-js/types" {
   export interface StandardProps {
@@ -48,8 +48,11 @@ globalThis.runWorklet = function(value, params) {
 };
 
 export const setRootComponent = (c: () => _JSX.Element) => {
-  // @ts-expect-error
-  code = () => createComponent(c, {});
+  code = () =>
+    createComponent(
+      c as unknown as (props: Record<string, never>) => FiberElement,
+      {},
+    );
 };
 
 const eventRegExp = /^(bind|catch|capture-bind|capture-catch|global-bind)([A-Za-z]+)$/;

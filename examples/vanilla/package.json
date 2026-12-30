@@ -13,7 +13,11 @@
     "dist",
     "lynxml",
     "src",
-    "rsbuild.config.ts"
+    "rsbuild.config.ts",
+    "test",
+    "rstest.config.ts",
+    "tsconfig.json",
+    "CHANGELOG.md"
   ],
   "type": "module",
   "publishConfig": {
@@ -36,7 +40,9 @@
     "@lynx-js/type-element-api": "catalog:",
     "@lynx-js/types": "catalog:",
     "@rsbuild/core": "catalog:",
+    "@rsbuild/plugin-type-check": "catalog:",
     "@rstest/core": "^0.11.3",
+    "@types/node": "^22.19.15",
     "jsdom": "^28.0.0",
     "typescript": "~5.9.3"
   },

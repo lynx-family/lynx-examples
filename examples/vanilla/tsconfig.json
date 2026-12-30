@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "types": ["@rsbuild/core/types"],
+    "types": ["node", "@rsbuild/core/types"],
     "allowJs": true,
     "isolatedModules": true,
     "lib": ["ES2022"],

@@ -3,7 +3,7 @@
 // LICENSE file in the root directory of this source tree.
 
 import { root } from "@lynx-js/react";
-import type { ReactNode } from "react";
+import type { ReactNode } from "@lynx-js/react";
 
 import "./App.css";
 

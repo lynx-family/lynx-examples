@@ -18,5 +18,5 @@
     "allowJs": true,
     "checkJs": false,
   },
-  "exclude": ["dist/"],
+  "exclude": ["dist/", "dist-fetchbundle/", "dist-producer/"],
 }
