@@ -34,7 +34,7 @@
     "@lynx-js/types": "catalog:",
     "@rsbuild/core": "catalog:",
     "@rsbuild/plugin-type-check": "catalog:",
-    "@types/node": "^22.19.15",
+    "@types/node": "^26.6.12",
     "@types/react": "~19.2.17",
     "typescript": "~5.9.3"
   }
