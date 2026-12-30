@@ -1,5 +1,11 @@
 # @lynx-example/with-solidjs
 
+## 0.5.1
+
+### Patch Changes
+
+- 3397e8f: Fix standalone package files, TypeScript configurations, and missing build dependencies so every published example can be unpacked, installed, type-checked, and built outside the monorepo.
+
 ## 0.5.0
 
 ### Minor Changes

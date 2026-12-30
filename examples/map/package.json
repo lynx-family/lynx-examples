@@ -1,6 +1,6 @@
 {
   "name": "@lynx-example/map",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "description": "Explore waterfront stops with a native Lynx map and custom markers",
   "author": "Lynx Authors",
   "repository": {

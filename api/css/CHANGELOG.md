@@ -1,5 +1,11 @@
 # @lynx-example/css-api
 
+## 0.11.2
+
+### Patch Changes
+
+- 3397e8f: Fix standalone package files, TypeScript configurations, and missing build dependencies so every published example can be unpacked, installed, type-checked, and built outside the monorepo.
+
 ## 0.11.1
 
 ### Patch Changes

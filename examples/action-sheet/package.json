@@ -1,6 +1,6 @@
 {
   "name": "@lynx-example/action-sheet",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "An example shows how to build an ActionSheet in Lynx",
   "author": "Lynx Authors",
   "repository": {

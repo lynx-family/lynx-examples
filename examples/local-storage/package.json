@@ -1,6 +1,6 @@
 {
   "name": "@lynx-example/local-storage",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "description": "An example showing how to use local storage in Lynx",
   "author": "Lynx Authors",
   "repository": {
