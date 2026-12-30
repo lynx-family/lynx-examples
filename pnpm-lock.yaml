@@ -1848,15 +1848,9 @@ importers:
       '@lynx-js/react':
         specifier: 'catalog:'
         version: 0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18)
-      '@react-navigation/core':
-        specifier: 8.0.0-alpha.34
-        version: 8.0.0-alpha.34(react@19.2.4)
       '@react-navigation/lynx':
-        specifier: 0.4.2
-        version: 0.4.2(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18))(@types/react@19.2.18)(lynx-screens@0.1.0-alpha.1(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18)))(react@19.2.4)
-      '@react-navigation/routers':
-        specifier: 8.0.0-alpha.17
-        version: 8.0.0-alpha.17
+        specifier: 0.4.8
+        version: 0.4.8(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18))(@types/react@19.2.18)(lynx-screens@0.1.0-alpha.1(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18)))(react@19.2.4)
       lynx-screens:
         specifier: ^0.1.0-alpha.1
         version: 0.1.0-alpha.1(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18))
@@ -4765,13 +4759,13 @@ packages:
     peerDependencies:
       preact: '>= 10.25.0 || >=11.0.0-0'
 
-  '@react-navigation/core@8.0.0-alpha.34':
-    resolution: {integrity: sha512-4ZWqOt/GxNFzHjxsR9Z1Ql/kQ3ahFV+awsqFSmQYegfLdlMg98AHgVqPeUG6Z9ubpNnvMLC6WAQ4ryoHylkYlQ==}
+  '@react-navigation/core@8.0.0-alpha.43':
+    resolution: {integrity: sha512-gxkWchUf4KzInErE+2N8MdvkfDDdEj5jExliyHXlPDNeswxZ4HQ6tf+tL3fL47fRi6PuuUO6k9W5C3M1vhlQVw==}
     peerDependencies:
       react: '>= 19.2.0'
 
-  '@react-navigation/lynx@0.4.2':
-    resolution: {integrity: sha512-UnT7jzDRNTLDpwTi2vXOtccZNGVVdilqgqCROsCwlktQxy0ZHHLAbncE3PixJ2AwVw3lkB0vXZSGPpjXv9PaKw==}
+  '@react-navigation/lynx@0.4.8':
+    resolution: {integrity: sha512-aLzJdBeoDCpZGTNOQ+BRS1CKNeAT6HtBcfO7EDBQmJRQ+yBU4MfQ9yEZi1ZRA6C2esIYgkLH5hSoKKUTXXshOA==}
     peerDependencies:
       '@lynx-js/react': '*'
       '@types/react': '>=19.2'
@@ -4780,8 +4774,8 @@ packages:
       '@types/react':
         optional: true
 
-  '@react-navigation/routers@8.0.0-alpha.17':
-    resolution: {integrity: sha512-Cj1XAzTOSqNmvK/KdGCa2cjjoW8dO7LWsBtxPgcbIoLs2hlPkEuX1xSWiHnjeBHBpRowm9JXXzqRkQ5/V30N4w==}
+  '@react-navigation/routers@8.0.0-alpha.23':
+    resolution: {integrity: sha512-U/QU1zyS3OiZZ9Qh8CwxnCP++4tRNRAecAAXisfXupX+x4NvbUUbxOZDru+EM0sD10rPPc772i2J+cDo0Mx3WA==}
 
   '@reflink/reflink-darwin-arm64@0.1.19':
     resolution: {integrity: sha512-ruy44Lpepdk1FqDz38vExBY/PVUsjxZA+chd9wozjUH9JjuDT/HEaQYA6wYN9mf041l0yLVar6BCZuWABJvHSA==}
@@ -6421,10 +6415,6 @@ packages:
   decimal.js@10.6.0:
     resolution: {integrity: sha512-YpgQiITW3JXGntzdUmyUR1V812Hn8T1YVXhCu+wO3OpS4eU9l4YdD3qjyiKdV6mvV29zapkMeD390UVEf2lkUg==}
 
-  decode-uri-component@0.5.0:
-    resolution: {integrity: sha512-1BiQVoK8C9gUbQU6NzAtO/tkz2qOFpEObMWpcFvhx4fYnj4Oc5yzaJN/LD36ihkVUdXyh5ZekzX+yM+ty/SrPg==}
-    engines: {node: '>=14.16'}
-
   deep-eql@4.1.4:
     resolution: {integrity: sha512-SUwdGfqdKOwxCPeVYjwSyRpJ7Z+fhpwIAtmCUdZIWZ/YP5R9WAsyuSgpLVDi9bjWoN2LXHNss/dk3urXtdQxGg==}
     engines: {node: '>=6'}
@@ -6741,10 +6731,6 @@ packages:
   fill-range@7.1.1:
     resolution: {integrity: sha512-YsGpe3WHLK8ZYi4tWDg2Jy3ebRz2rXowDxnld4bkQB00cc/1Zw9AWnC0i9ztDJitivtQvaI9KaLyKrc+hBW0yg==}
     engines: {node: '>=8'}
-
-  filter-obj@5.1.0:
-    resolution: {integrity: sha512-qWeTREPoT7I0bifpPUXtxkZJ1XJzxWtfoWWkdVGqa+eCr3SHW/Ocp89o8vLvbUuQnadybJpjOKu4V+RwO6sGng==}
-    engines: {node: '>=14.16'}
 
   find-up@4.1.0:
     resolution: {integrity: sha512-PpOwAdQ/YlXQ2vj8a3h8IipDuYRi3wceVQQGYWxNINccq40Anw7BlsEXCMbt1Zt+OLA6Fq9suIpIWD0OsnISlw==}
@@ -7640,6 +7626,11 @@ packages:
     engines: {node: ^18 || >=20}
     hasBin: true
 
+  nanoid@6.0.2:
+    resolution: {integrity: sha512-hIvVOb9Qr1p/9CNNLOe0OlWvgx/ziTsVwKN/GDSsuArN2K0wDiafP3s0SWmsm7o2BdnyS8Z9Z64NFBUbn6ziBg==}
+    engines: {node: ^22 || ^24 || >=26}
+    hasBin: true
+
   ndjson@2.0.0:
     resolution: {integrity: sha512-nGl7LRGrzugTtaFcJMhLbpzJM6XdivmbkdlaGcrk/LXg2KL/YBC6z1g70xh0/al+oFuVFP8N8kiWRucmeEH/qQ==}
     engines: {node: '>=10'}
@@ -8225,10 +8216,6 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  query-string@9.5.1:
-    resolution: {integrity: sha512-/zO3RwuRCMTIcEgq6YMv4OrtEE1XzBG7w5N6zc6ydYnkWYOWsnLI/5894hYEzfESfMOT4cHCsRTIdxsSl1KjGg==}
-    engines: {node: '>=18'}
-
   queue-microtask@1.2.3:
     resolution: {integrity: sha512-NuaNSa6flKT5JaSYQzJok04JzTL1CA6aGhv5rfLW3PgqA+M2ChpZQnAC8h8i4ZFkBS8X5RqkDBHA7r4hej3K9A==}
 
@@ -8245,8 +8232,8 @@ packages:
     peerDependencies:
       react: ^19.2.4
 
-  react-is@19.3.0:
-    resolution: {integrity: sha512-UpMYezM4v5/18F28aC66AEsjXIgE02kyEMH6yLdgLXu/UTfa1Ntwck/nNLrbqJsEXW7gPb0coNO9FQse9WTovA==}
+  react-is@19.3.1:
+    resolution: {integrity: sha512-RRieF6IyxQBkcK6pP8xOHprLTPW6QjRkbGdImtqNme+/hYVwCZkLQLdlZGOhUqXwkS9IEynaGvPJtv6XB/cz0Q==}
 
   react-refresh@0.18.0:
     resolution: {integrity: sha512-QgT5//D3jfjJb6Gsjxv0Slpj23ip+HtOpnNgnb2S5zU3CB26G/IDPGoy4RJB42wzFE46DRsstbW6tKHoKbhAxw==}
@@ -8753,10 +8740,6 @@ packages:
 
   spdx-license-ids@3.0.22:
     resolution: {integrity: sha512-4PRT4nh1EImPbt2jASOKHX7PB7I+e4IWNLvkKFDxNhJlfjbYlleYQh285Z/3mPTHSAK/AvdMmw5BNNuYH8ShgQ==}
-
-  split-on-first@3.0.0:
-    resolution: {integrity: sha512-qxQJTx2ryR0Dw0ITYyekNQWpz6f8dGd7vffGNflQQ3Iqj9NJ6qiZ7ELpZsJ/QBhIVAiDfXdag3+Gp8RvWa62AA==}
-    engines: {node: '>=12'}
 
   split2@3.2.2:
     resolution: {integrity: sha512-9NThjpgZnifTkJpzTZ7Eue85S49QwpNhZTq6GRJwObb6jnLFNGB7Qm73V5HewTROPyxD0C29xqmaI68bQtV+hg==}
@@ -12590,21 +12573,19 @@ snapshots:
       '@preact/signals-core': 1.14.5
       preact: 10.29.2
 
-  '@react-navigation/core@8.0.0-alpha.34(react@19.2.4)':
+  '@react-navigation/core@8.0.0-alpha.43(react@19.2.4)':
     dependencies:
-      '@react-navigation/routers': 8.0.0-alpha.17
+      '@react-navigation/routers': 8.0.0-alpha.23
       fast-deep-equal: 3.1.3
-      nanoid: 5.1.16
-      query-string: 9.5.1
       react: 19.2.4
-      react-is: 19.3.0
+      react-is: 19.3.1
       use-latest-callback: 0.3.5(react@19.2.4)
       warn-once: 0.1.1
 
-  '@react-navigation/lynx@0.4.2(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18))(@types/react@19.2.18)(lynx-screens@0.1.0-alpha.1(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18)))(react@19.2.4)':
+  '@react-navigation/lynx@0.4.8(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18))(@types/react@19.2.18)(lynx-screens@0.1.0-alpha.1(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18)))(react@19.2.4)':
     dependencies:
       '@lynx-js/react': 0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18)
-      '@react-navigation/core': 8.0.0-alpha.34(react@19.2.4)
+      '@react-navigation/core': 8.0.0-alpha.43(react@19.2.4)
       escape-string-regexp: 5.0.0
       lynx-screens: 0.1.0-alpha.1(@lynx-js/react@0.129.4(@lynx-js/types@4.2.1)(@types/react@19.2.18))
     optionalDependencies:
@@ -12612,9 +12593,9 @@ snapshots:
     transitivePeerDependencies:
       - react
 
-  '@react-navigation/routers@8.0.0-alpha.17':
+  '@react-navigation/routers@8.0.0-alpha.23':
     dependencies:
-      nanoid: 5.1.16
+      nanoid: 6.0.2
 
   '@reflink/reflink-darwin-arm64@0.1.19':
     optional: true
@@ -14466,8 +14447,6 @@ snapshots:
 
   decimal.js@10.6.0: {}
 
-  decode-uri-component@0.5.0: {}
-
   deep-eql@4.1.4:
     dependencies:
       type-detect: 4.1.0
@@ -14877,8 +14856,6 @@ snapshots:
   fill-range@7.1.1:
     dependencies:
       to-regex-range: 5.0.1
-
-  filter-obj@5.1.0: {}
 
   find-up@4.1.0:
     dependencies:
@@ -15798,6 +15775,8 @@ snapshots:
 
   nanoid@5.1.16: {}
 
+  nanoid@6.0.2: {}
+
   ndjson@2.0.0:
     dependencies:
       json-stringify-safe: 5.0.1
@@ -16333,12 +16312,6 @@ snapshots:
 
   punycode@2.3.1: {}
 
-  query-string@9.5.1:
-    dependencies:
-      decode-uri-component: 0.5.0
-      filter-obj: 5.1.0
-      split-on-first: 3.0.0
-
   queue-microtask@1.2.3: {}
 
   quick-lru@4.0.1: {}
@@ -16350,7 +16323,7 @@ snapshots:
       react: 19.2.4
       scheduler: 0.27.0
 
-  react-is@19.3.0: {}
+  react-is@19.3.1: {}
 
   react-refresh@0.18.0: {}
 
@@ -16895,8 +16868,6 @@ snapshots:
       spdx-license-ids: 3.0.22
 
   spdx-license-ids@3.0.22: {}
-
-  split-on-first@3.0.0: {}
 
   split2@3.2.2:
     dependencies:

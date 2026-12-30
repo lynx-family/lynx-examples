@@ -24,9 +24,7 @@
   },
   "dependencies": {
     "@lynx-js/react": "catalog:",
-    "@react-navigation/core": "8.0.0-alpha.34",
-    "@react-navigation/lynx": "0.4.2",
-    "@react-navigation/routers": "8.0.0-alpha.17",
+    "@react-navigation/lynx": "0.4.8",
     "lynx-screens": "^0.1.0-alpha.1"
   },
   "devDependencies": {
