@@ -1,5 +1,12 @@
 # @lynx-example/tailwindcss
 
+## 0.6.3
+
+### Patch Changes
+
+- 8ead97e: Add missing `description` metadata to published example `package.json` manifests.
+- 3397e8f: Fix standalone package files, TypeScript configurations, and missing build dependencies so every published example can be unpacked, installed, type-checked, and built outside the monorepo.
+
 ## 0.6.2
 
 ### Patch Changes

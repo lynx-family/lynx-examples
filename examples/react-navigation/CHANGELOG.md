@@ -1,5 +1,12 @@
 # @lynx-example/react-navigation
 
+## 0.1.2
+
+### Patch Changes
+
+- 3397e8f: Fix standalone package files, TypeScript configurations, and missing build dependencies so every published example can be unpacked, installed, type-checked, and built outside the monorepo.
+- 8dc62a5: Update `@react-navigation/lynx` to 0.4.8 and remove the example's direct dependencies on `@react-navigation/core` and `@react-navigation/routers`. The Lynx adapter now pins a compatible version of core for standalone installs.
+
 ## 0.1.1
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @lynx-example/react-devtool
 
+## 0.3.4
+
+### Patch Changes
+
+- 3397e8f: Fix standalone package files, TypeScript configurations, and missing build dependencies so every published example can be unpacked, installed, type-checked, and built outside the monorepo.
+- Updated dependencies [3397e8f]
+  - @lynx-example/lynx-ui-gallery@0.3.3
+
 ## 0.3.3
 
 ### Patch Changes
