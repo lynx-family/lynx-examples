@@ -1,5 +1,5 @@
+import type { ReactNode } from "@lynx-js/react";
 import type * as Lynx from "@lynx-js/types";
-import type { ReactNode } from "react";
 
 type MarkdownStyle = Record<string, Record<string, unknown>>;
 type MarkdownEffect = Record<string, unknown>;

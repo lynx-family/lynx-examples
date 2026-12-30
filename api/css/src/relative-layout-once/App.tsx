@@ -1,6 +1,6 @@
 import { root } from "@lynx-js/react";
 import "./index.scss";
-import { useState } from "react";
+import { useState } from "@lynx-js/react";
 
 const RelativeLayoutOnce = () => {
   const [relativeLayoutOnce, setRelativeLayoutOnce] = useState(false);

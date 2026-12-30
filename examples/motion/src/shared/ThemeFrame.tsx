@@ -1,5 +1,5 @@
 import { useGlobalProps } from "@lynx-js/react";
-import type { ReactNode } from "react";
+import type { ReactNode } from "@lynx-js/react";
 
 import "./theme-frame.css";
 

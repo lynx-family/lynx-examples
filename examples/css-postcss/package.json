@@ -14,7 +14,8 @@
     "src/",
     "rsbuild.config.ts",
     "postcss.config.js",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tsconfig.json"
   ],
   "type": "module",
   "publishConfig": {

@@ -1,5 +1,5 @@
 import { root } from "@lynx-js/react";
-import { useState } from "react";
+import { useState } from "@lynx-js/react";
 import "./index.scss";
 
 const TransitionAnimationExample = () => {

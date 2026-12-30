@@ -12,9 +12,11 @@
   "files": [
     "dist/",
     "src/",
-    "rspack.config.ts",
     "README.md",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "packages/solid/",
+    "rspack.config.js",
+    "tsconfig.json"
   ],
   "type": "module",
   "scripts": {
@@ -23,13 +25,15 @@
   },
   "devDependencies": {
     "@babel/preset-typescript": "^7.28.5",
-    "@lynx-js/solid": "workspace:*",
+    "@lynx-js/solid": "file:./packages/solid",
     "@lynx-js/template-webpack-plugin": "catalog:",
     "@lynx-js/types": "catalog:",
     "@rspack/cli": "^2.1.7",
     "@rspack/core": "^2.1.7",
     "babel-loader": "^10.0.0",
-    "babel-preset-solid": "^1.9.10"
+    "babel-preset-solid": "^1.9.10",
+    "solid-js": "^1.9.10",
+    "typescript": "~5.9.3"
   },
   "engines": {
     "node": ">=18"

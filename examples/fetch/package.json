@@ -13,7 +13,8 @@
     "index.scss",
     "index.tsx",
     "rsbuild.config.mjs",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tsconfig.json"
   ],
   "type": "module",
   "scripts": {
@@ -31,7 +32,9 @@
     "@lynx-js/types": "catalog:",
     "@rsbuild/core": "catalog:",
     "@rsbuild/plugin-sass": "catalog:",
-    "@types/react": "^18.3.28"
+    "@rsbuild/plugin-type-check": "catalog:",
+    "@types/react": "^18.3.28",
+    "typescript": "~5.9.3"
   },
   "engines": {
     "node": ">=18"

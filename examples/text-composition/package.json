@@ -15,7 +15,8 @@
     "rsbuild.config.ts",
     "README.md",
     "CHANGELOG.md",
-    "SKILL.md"
+    "SKILL.md",
+    "tsconfig.json"
   ],
   "type": "module",
   "publishConfig": {
@@ -35,6 +36,7 @@
     "@lynx-js/rsbuild-plugin": "catalog:",
     "@lynx-js/types": "catalog:",
     "@rsbuild/core": "catalog:",
+    "@rsbuild/plugin-type-check": "catalog:",
     "@types/react": "^18.3.28",
     "typescript": "~5.9.3"
   },

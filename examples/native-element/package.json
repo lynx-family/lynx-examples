@@ -12,7 +12,8 @@
     "dist/",
     "src/",
     "rsbuild.config.ts",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "tsconfig.json"
   ],
   "type": "module",
   "scripts": {
@@ -29,6 +30,7 @@
     "@lynx-js/rsbuild-plugin": "catalog:",
     "@lynx-js/types": "catalog:",
     "@rsbuild/core": "catalog:",
+    "@rsbuild/plugin-type-check": "catalog:",
     "@types/react": "^18.3.28",
     "typescript": "~5.9.3"
   },
