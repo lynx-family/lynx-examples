@@ -7,7 +7,7 @@ import { HorizontalScrollItem } from "../component/scrollItem.jsx";
 
 export const App = () => {
   return (
-    <view style={{ width: "100%", height: "100%", padding: 10, display: "linear", marginTop: 20 }}>
+    <view style={{ width: "100%", height: "100%", padding: "10px", display: "linear", marginTop: "20px" }}>
       <text style={{ fontSize: "20px", fontWeight: "bold", height: "40px", paddingLeft: "10px", marginTop: "10px" }}>
         Horizontal ScrollView Example
       </text>

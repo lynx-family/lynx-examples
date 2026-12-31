@@ -2,6 +2,7 @@
 // Licensed under the Apache License Version 2.0 that can be found in the
 // LICENSE file in the root directory of this source tree.
 
+import { pluginLynxConfig } from "@lynx-js/config-rsbuild-plugin";
 import { pluginQRCode } from "@lynx-js/qrcode-rsbuild-plugin";
 import { pluginReactLynx } from "@lynx-js/react-rsbuild-plugin";
 import { pluginLynx } from "@lynx-js/rsbuild-plugin";
@@ -48,6 +49,7 @@ export default defineConfig({
     pluginReactLynx({
       enableCSSInheritance: true,
     }),
+    pluginLynxConfig({ enableCSSRule: true }),
     pluginSass(),
     pluginQRCode(),
     pluginTypeCheck(),

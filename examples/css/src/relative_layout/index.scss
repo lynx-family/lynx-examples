@@ -37,6 +37,9 @@
   relative-right-of: 1;
   width: 100px;
   font-size: 60rpx;
+  @media (min-width: 375px) {
+    font-size: 30px;
+  }
   height: 50px;
   border-radius: 20px;
   background-color: lightgreen;
@@ -59,6 +62,9 @@
   width: 80px;
   height: 30px;
   font-size: 34rpx;
+  @media (min-width: 353px) {
+    font-size: 16px;
+  }
   relative-align-right: parent;
   border-radius: 20px;
   background-color: yellow;
@@ -80,6 +86,9 @@
   width: 60px;
   height: 30px;
   font-size: 34rpx;
+  @media (min-width: 353px) {
+    font-size: 16px;
+  }
   border-radius: 10px;
   background-color: lightyellow;
   margin-right: 10px;

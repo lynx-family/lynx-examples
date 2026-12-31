@@ -21,6 +21,9 @@
 .text {
   color: white;
   font-size: 40rpx;
+  @media (min-width: 375px) {
+    font-size: 20px;
+  }
   font-weight: bold;
   text-align: center;
 }

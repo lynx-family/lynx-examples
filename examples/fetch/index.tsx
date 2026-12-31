@@ -11,15 +11,19 @@ const App = () => {
 
   const handleButtonClick = async () => {
     setError(null);
+    setData(undefined);
 
     try {
       console.log("fetch");
-      const response = await lynx.fetch("http://www.postman-echo.com/get");
+      const response = await lynx.fetch("https://postman-echo.com/get");
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status} ${response.statusText}`);
+      }
       const text = await response.text();
       console.log(text);
       setData(text);
     } catch (err) {
-      setError((err as Error).message);
+      setError(err instanceof Error ? err.message : String(err));
     }
   };
 

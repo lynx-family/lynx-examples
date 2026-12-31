@@ -6,6 +6,9 @@ import { pluginTypeCheck } from "@rsbuild/plugin-type-check";
 
 import { distRoot, fetchBundle, producerBaseUrl, producerDevPort } from "./demo-config.js";
 
+// Explorer ships the split entry and its chunk together, without a producer server.
+const explorer = process.env.LYNX_EXPLORER_BUILD === "1";
+
 export default defineConfig({
   environments: {
     lynx: {},
@@ -16,7 +19,7 @@ export default defineConfig({
       // `main` lets the bundler code-split it out of this build, `standalone`
       // fetches it from a bundle produced by rsbuild.config.producer.js.
       main: "./src/index.tsx",
-      standalone: "./src/standalone/index.tsx",
+      ...(explorer ? {} : { standalone: "./src/standalone/index.tsx" }),
     },
     define: {
       "process.env.LYNX_PRODUCER_BASE_URL": JSON.stringify(producerBaseUrl),
@@ -53,14 +56,14 @@ export default defineConfig({
   },
   output: {
     distPath: {
-      root: distRoot,
+      root: explorer ? "dist-explorer" : distRoot,
     },
     minify: {
       jsOptions: {
         exclude: [/async[\\/].*[\\/]template(\.[a-z0-9]+)?\.js$/],
       },
     },
-    assetPrefix: process.env.ENV === "lynx-explorer"
+    assetPrefix: explorer
       ? "file://lynx?local://showcase/lazy-bundle/"
       : `https://lynxjs.org/lynx-examples/lazy-bundle/${distRoot}/`,
   },
