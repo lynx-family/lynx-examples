@@ -41,7 +41,7 @@
     "@lynx-js/types": "catalog:",
     "@rsbuild/core": "catalog:",
     "@rsbuild/plugin-type-check": "catalog:",
-    "@rstest/core": "^0.11.3",
+    "@rstest/core": "^1.0.2",
     "@types/node": "^22.19.15",
     "jsdom": "^28.0.0",
     "typescript": "~5.9.3"
